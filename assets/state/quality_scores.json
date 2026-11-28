@@ -708,6 +708,38 @@
       "no_issues": false,
       "regression_dims": [],
       "notes": "好：双源权威核验+本机可复现实验撑起讲透，机制句与量化密度达标；坑：visual_plan声明口径第3次复发、note/src底部叠字仅靠人工目检发现、burn相对路径致probe中断；下次改：visual_plan只计识别载体，底部多行bottom间距≥字高+8px，ffprobe类脚本一律传绝对路径"
+    },
+    {
+      "episode": "59",
+      "date": "2026-11-29",
+      "title": "拒绝别人，怎么才能不树敌",
+      "camp": "软技能训练营",
+      "tier": "M",
+      "scores": {
+        "content": 8.0,
+        "visual": 8.0,
+        "audio": 9.0,
+        "subtitle": 10.0,
+        "delivery": 9.0
+      },
+      "evidence": {
+        "content": "口播1637字·content_depth PASS·闭环5段齐·HBR2022+2018双L1+NVC四步+本机实验·脚本判L按先例裁定M",
+        "visual": "bg_theme PASS白底棕accent#6D4C41·visual_presence PASS 10/13载体77%·subtitle_band 13帧全净·5点抽帧目检过",
+        "audio": "固定音色zh-CN-YunxiNeural·13段322.56s·check_sync PASS·多音字3处代理restore零残留",
+        "subtitle": "111 cues逐字一致·check_sync偏差合格·末尾无标点·单行不遮挡·verify_burn PASS",
+        "delivery": "成片322.57s/9.95MB/1920x1080·全量合规0BLOCK0WARN·发布就绪包10项·目录#9·audit_recorded 0漏登"
+      },
+      "rework_count": 1,
+      "author_rejections": 0,
+      "gate_failures": 1,
+      "learning_ids": [
+        "L101",
+        "L102",
+        "L103"
+      ],
+      "no_issues": false,
+      "regression_dims": [],
+      "notes": "返工1处为P7/P9自定义quote不被载体门禁识别；同义题靠人工扫metrics拦下；P004同根因第4次复发待作者拍板"
     }
   ]
 }
