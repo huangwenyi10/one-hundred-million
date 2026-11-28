@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "next_id": 46,
+  "next_id": 49,
   "cards": [
     {
       "id": "SC001",
@@ -672,6 +672,51 @@
       "status": "valid",
       "used_in": [
         "期号58 招人标准怎么写才不招偏"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC046",
+      "claim": "非晋升任务（NPT）三特征：不服务核心目标/不可见/不需要专长；公司样本中女性员工每年比男性多花约200小时在此类任务；面对额外请求可先买时间再评估而非即时答应",
+      "source": "HBR 2022-04-26 Are You Taking on Too Many Non-Promotable Tasks? https://hbr.org/product/are-you-taking-on-too-many-non-promotable-tasks/H0701E",
+      "level": "L1",
+      "version": "HBR 2022-04-26",
+      "conditions": "公司样本中位数；200小时/年为样本统计非普适个体值",
+      "verified_at": "2026-11-29",
+      "review_due": "2027-05-28",
+      "status": "valid",
+      "used_in": [
+        "SFT-04《拒绝别人，怎么才能不树敌》期号59"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC047",
+      "claim": "非晋升任务的自愿认领与点名存在性别差异：自愿认领场景下女性比例高约50%，经理点名场景下点女性概率高约40%",
+      "source": "HBR 2018-07 Babcock/Recalde/Vesterlund Why Women Volunteer for Tasks That Don't Lead to Promotions + HBR 播客 Let's Do Less Dead-End Work 2018-09",
+      "level": "L1",
+      "version": "HBR 2018-07 / 播客 2018-09",
+      "conditions": "两项独立实验场景；约50%为自愿认领差异、约40%为经理点名差异，不可合并为同一实验结论",
+      "verified_at": "2026-11-29",
+      "review_due": "2027-05-28",
+      "status": "valid",
+      "used_in": [
+        "SFT-04《拒绝别人，怎么才能不树敌》期号59"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC048",
+      "claim": "本机可复现时间账：每周40h容量、已承诺32h、7个按NPT三特征判定的额外请求下，全部答应承诺55h超载15h；三段式拒绝后承诺43.5h超载3.5h，每周拿回11.5h",
+      "source": "本机实跑 refusal_experiment.py（随发布包交付）",
+      "level": "L1",
+      "version": "2026-11-29 纯标准库 seed 固定",
+      "conditions": "模型模拟数据，非真实工时统计；样本为7个构造请求，结论只用于机制演示不可外推到真实团队",
+      "verified_at": "2026-11-29",
+      "review_due": "2027-05-28",
+      "status": "valid",
+      "used_in": [
+        "SFT-04《拒绝别人，怎么才能不树敌》期号59"
       ],
       "review_history": []
     }
