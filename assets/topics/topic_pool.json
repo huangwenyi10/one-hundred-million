@@ -1554,7 +1554,7 @@
       },
       {
         "id": "SFT-04",
-        "title": "拒绝怎么说不树敌",
+        "title": "拒绝别人，怎么才能不树敌",
         "dimension": "协作与影响",
         "angle": "给方案不给理由不行、直接答应也不行，拒绝的三段式",
         "tier": "S",
@@ -1563,7 +1563,9 @@
         "aiAngle": "",
         "handsOn": false,
         "risk": "",
-        "status": "unused"
+        "status": "done",
+        "reason": "期号59 出片：软技能训练营·协作与影响·M档",
+        "updatedAt": "2026-11-29T01:58:15"
       },
       {
         "id": "SFT-05",
