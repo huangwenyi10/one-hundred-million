@@ -1,6 +1,6 @@
 {
   "schema": "ohl-syllabus-state/1",
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "camps": {
     "架构师训练营": {
       "expertGoal": "",
@@ -19,7 +19,7 @@
     },
     "大数据训练营": {
       "expertGoal": "",
-      "lastTopic": "Text-to-SQL 实战",
+      "lastTopic": "脱敏做在授权前会怎样",
       "covered": [
         "批处理与离线计算",
         "数仓分层与数据建模",
@@ -28,7 +28,9 @@
         "实时与流计算",
         "数据平台与治理·字段级数据血缘",
         "AI 视角与 AI 时代能力",
-        "AI视角与AI时代能力·Text-to-SQL落地校验"
+        "AI视角与AI时代能力·Text-to-SQL落地校验",
+        "数据平台与治理",
+        "数据平台与治理·权限脱敏落地顺序"
       ]
     },
     "AI 训练营": {
