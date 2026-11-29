@@ -87,7 +87,7 @@
       },
       {
         "id": "ARC-06",
-        "title": "遗留系统改造的第一步",
+        "title": "老系统没人敢动，第一刀切在哪",
         "dimension": "架构演进与治理",
         "angle": "没有测试没有文档的老系统，怎么排出第一个能动的改造切口",
         "tier": "M",
@@ -96,7 +96,8 @@
         "aiAngle": "AI 辅助梳理依赖与风险清单",
         "handsOn": false,
         "risk": "",
-        "status": "unused"
+        "status": "done",
+        "updatedAt": "2026-11-29T14:23:01"
       },
       {
         "id": "ARC-07",
