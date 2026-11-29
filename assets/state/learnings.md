@@ -1065,3 +1065,32 @@
 - **防复发清单命中**：L090 合规元描述行误报第 7 次本期未复发（发布设置文档按惯例避免逐字列红线词）；visual_plan 声明 11 = 落实 11（P004 未复发）；无第三方水印/URL 入画。
 - **抽帧目检**：t=1/60/120/180/230 五点全过（白底绿带、水印左上不压字、单行字幕不遮挡、流程图/代码/对比表清晰、无营标识期号、CTA 站内收敛）。
 - **提议状态**：P001/P002/P003/P004 仍 pending_author，未自动改技能规则；本轮 source add 事实卡片入库。
+
+## 2026-11-30 · 大数据训练营 · 期号 61《脱敏做在授权前会怎样》
+
+### L106 [门禁失效] 技术语境「永久替换」命中教培禁语「永久」BLOCK（fixed）
+- **现象**：抖音合规扫描 BLOCK——口播稿「静态脱敏是把真值永久替换掉」与公众号文案同词，命中「永久|终身|无限次」教培虚拟内容禁语正则。
+- **根因**：技术术语「永久替换」（=不可逆替换）与教培营销禁语「永久有效」共用「永久」二字；合规脚本是确定性正则、无技术语境白名单（白名单扩展属 P002/P003 pending_author，未获作者拍板不改脚本）。
+- **修复**：改写话术「永久替换」→「彻底替换」（保留不可逆语义、避开禁语）；删 seg_03 缓存让第4段单独重录，其余14段按内容哈希复用，重合成+重烧录+check_sync 复检 PASS，全量合规 exit 0（0BLOCK/0WARN）。
+- **防复发点**：写稿时技术语境避免「永久/终身/无限次」字样，用「彻底/不可逆/固化」等替代；合规 BLOCK 到话术层一律改稿重配音，不改脚本白名单（待作者拍板）。
+- **状态**：fixed（本期重录复检 PASS）。
+
+### L107 [脚本bug] pick_topic.py mark 带中文 --reason 参数触发 UnicodeEncodeError（fixed·本期规避）
+- **现象**：`pick_topic.py mark BIG-12 --status done --reason "出片完成：脱敏做在授权前会怎样…"` 报 `UnicodeEncodeError: 'utf-8' codec can't encode characters … surrogates not allowed`，JSON 写回中断，BIG-12 仍 unused。
+- **根因**：中文 `--reason` 经 shell 传参产生 surrogate 字符，json.dump(ensure_ascii=False) 写盘时抛错；主题池文件本身无损（复核 JSON OK、无 surrogate）。
+- **修复**：去掉 --reason 重跑 mark 成功（unused→done），再用 Python 直接 json.load/dump 回填 reason+updatedAt。
+- **防复发点**：pick_topic mark 不带 --reason（或参数用纯 ASCII）；需要中文 reason 时 mark 后用 Python 直接写 JSON；脚本层参数 sanitation 待作者拍板是否修（本次未改脚本）。
+- **状态**：fixed（本期规避成功，BIG-12=done、reason 已回填）。
+
+### L108 [流程缺口] pick_topic.py verify 报历史 TOP-01 id 重复（open·非本期引入）
+- **现象**：`pick_topic.py verify` 输出 `ERROR TOP-01: id 重复` + 管理营动手型候选仅1条 WARN。
+- **根因**：主题池历史遗留（TOP-01 在多个营复用 id），非期号61引入；本期只改 BIG-12 状态，未动 TOP-01。
+- **修复**：本期记录备查、不擅自清理历史 id（改动主题池结构属 mutating，待作者拍板）；verify 的 ERROR 不影响本期 mark/选题。
+- **防复发点**：后续若新增 TOP-* 候选避开 id TOP-01；交互式会话提请作者决定是否统一去重。
+- **状态**：open（历史遗留，待作者拍板）。
+
+### 本轮其他（备查·期号61）
+- **返工 1 轮**（L106），门禁 FAIL 0、作者打回 0；合规最终 0 BLOCK / 0 WARN（元描述行按惯例避免逐字列红线词，L034/L053/L056/L078/L090/L093 第8次未复发）。
+- **防复发清单命中**：L100/P004 载体声明 13=落实13（cover/hero 标轻视觉未复发）；L068 head 注释整段删（本期 make_ppt 用 re.S 删 head 注释，无残留）；L104 标题带强调用 .hl-title 浅色（封面深蓝/内容浅蓝，目检通过）；L105 封面 textbbox 游标锚点（复用 make_cover.py，两张封面文字无重叠）；L097 CSS 注释无字面量闭标签。
+- **抽帧目检**：t=1/40/100/165/205/265 六点全过（白底蓝带、水印左上不压字、单行字幕不遮挡、表格/流程/柱状图清晰、无营标识期号、CTA 站内收敛）。
+- **提议状态**：P001/P002/P003/P004 仍 pending_author，未自动改技能规则；事实卡片本轮 source add 入库。
