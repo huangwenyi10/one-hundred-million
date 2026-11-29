@@ -408,7 +408,9 @@
         "aiAngle": "",
         "handsOn": false,
         "risk": "",
-        "status": "unused"
+        "status": "done",
+        "updatedAt": "2026-11-30T02:40:00+08:00",
+        "reason": "出片完成：脱敏做在授权前会怎样（M档·大数据训练营·数据平台与治理·权限脱敏）"
       },
       {
         "id": "BIG-13",
