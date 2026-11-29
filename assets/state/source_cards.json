@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "next_id": 50,
+  "next_id": 51,
   "cards": [
     {
       "id": "SC001",
@@ -732,6 +732,21 @@
       "status": "valid",
       "used_in": [
         "老系统没人敢动，第一刀切在哪"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC050",
+      "claim": "RLS 行级安全策略在动态数据掩蔽 DDM 之前应用，掩蔽表达式无法读取受 RLS 保护的行；脱敏列不能做查询条件",
+      "source": "AWS Redshift 官方·DDM 注意事项",
+      "level": "L1",
+      "version": "抓取2026-11-30",
+      "conditions": "",
+      "verified_at": "2026-11-30",
+      "review_due": "2027-05-29",
+      "status": "valid",
+      "used_in": [
+        "脱敏做在授权前会怎样"
       ],
       "review_history": []
     }
