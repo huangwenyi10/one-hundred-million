@@ -740,6 +740,37 @@
       "no_issues": false,
       "regression_dims": [],
       "notes": "返工1处为P7/P9自定义quote不被载体门禁识别；同义题靠人工扫metrics拦下；P004同根因第4次复发待作者拍板"
+    },
+    {
+      "episode": "60",
+      "date": "2026-11-29",
+      "title": "老系统没人敢动，第一刀切在哪",
+      "camp": "架构师训练营",
+      "tier": "M",
+      "scores": {
+        "content": 9.0,
+        "visual": 7.0,
+        "audio": 9.0,
+        "subtitle": 10.0,
+        "delivery": 8.0
+      },
+      "evidence": {
+        "content": "content_depth PASS 1265字M档 量化2.46/千字 闭环5/5 双源L1 Fowler+Azure 本机实跑接缝分1.8/1.6667/0.4",
+        "visual": "bg_theme PASS 15帧全白 visual_presence 11/15载体73% subtitle_band 15帧全净；返工2处（标题绿压绿带+封面文字锚点重叠）靠目检发现",
+        "audio": "edge-tts 7.3.1 YunxiNeural 15段233.35s check_sync偏差0.06s",
+        "subtitle": "verify_burn PASS 3点边界避让 字幕==口播稿 代理5处restore零残留",
+        "delivery": "发布就绪包10项 封面textbbox双断言 三平台文案 真实时间轴 合规0BLOCK"
+      },
+      "rework_count": 2,
+      "author_rejections": 0,
+      "gate_failures": 0,
+      "learning_ids": [
+        "L104",
+        "L105"
+      ],
+      "no_issues": false,
+      "regression_dims": [],
+      "notes": ""
     }
   ]
 }
