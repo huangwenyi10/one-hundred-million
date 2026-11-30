@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "next_id": 51,
+  "next_id": 53,
   "cards": [
     {
       "id": "SC001",
@@ -747,6 +747,36 @@
       "status": "valid",
       "used_in": [
         "脱敏做在授权前会怎样"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC051",
+      "claim": "Anthropic官方:上下文工程是提示词工程的自然演进,提示词离散而上下文迭代;n个token产生n²两两关系;注意力预算有限存在context rot;系统提示写到right altitude;示例挑diverse canonical而非堆边界;检索转向just-in-time",
+      "source": "Anthropic Effective context engineering for AI agents https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "level": "L1",
+      "version": "2025-09-29",
+      "conditions": "厂商官方博客一手",
+      "verified_at": "2026-12-01",
+      "review_due": "2027-05-30",
+      "status": "valid",
+      "used_in": [
+        "提示词改到头，为什么还是错"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC052",
+      "claim": "Lost in the Middle:相关信息放开头/结尾准确率更高,放长上下文中段显著下降,连显式长上下文模型也一样(只引方向不引数字)",
+      "source": "Liu et al. TACL 2023 arXiv:2307.03172 https://arxiv.org/abs/2307.03172",
+      "level": "L1",
+      "version": "v3 2023-11-20",
+      "conditions": "同行评审论文",
+      "verified_at": "2026-12-01",
+      "review_due": "2027-05-30",
+      "status": "valid",
+      "used_in": [
+        "提示词改到头，为什么还是错"
       ],
       "review_history": []
     }
