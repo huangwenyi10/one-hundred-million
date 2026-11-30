@@ -803,6 +803,38 @@
       "no_issues": false,
       "regression_dims": [],
       "notes": ""
+    },
+    {
+      "episode": "62",
+      "date": "2026-12-01",
+      "title": "提示词改到头，为什么还是错",
+      "camp": "AI训练营",
+      "tier": "M",
+      "scores": {
+        "content": 9.0,
+        "visual": 8.0,
+        "audio": 9.0,
+        "subtitle": 10.0,
+        "delivery": 8.0
+      },
+      "evidence": {
+        "content": "content_depth PASS 闭环5/5·量化1.53/千字·双源L1(Anthropic官方+TACL论文)·本机实跑n²算术全可复算",
+        "visual": "bg_theme PASS(HTML+14帧白底)·visual_presence PASS 13/14载体93%·U形曲线/柱状图/对比表清晰·subtitle_band 14帧全净",
+        "audio": "gen_sync_subs 14段245.69s/92cues·check_sync PASS偏差0.05s·YunxiNeural固定音色",
+        "subtitle": "verify_burn PASS 3点边界避让·字幕逐字一致·单行不遮挡·末尾无标点",
+        "delivery": "全量合规exit0(0BLOCK/0WARN)·发布包9项·封面bbox双断言·抽帧3点目检全过"
+      },
+      "rework_count": 2,
+      "author_rejections": 0,
+      "gate_failures": 3,
+      "learning_ids": [
+        "L109",
+        "L110",
+        "L111"
+      ],
+      "no_issues": false,
+      "regression_dims": [],
+      "notes": ""
     }
   ]
 }
