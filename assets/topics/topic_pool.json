@@ -643,7 +643,8 @@
         "aiAngle": "本题即 AI 主线",
         "handsOn": false,
         "risk": "",
-        "status": "unused"
+        "status": "done",
+        "updatedAt": "2026-12-01T00:14:20"
       },
       {
         "id": "AIX-13",
