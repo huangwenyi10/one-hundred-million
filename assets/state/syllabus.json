@@ -1,6 +1,6 @@
 {
   "schema": "ohl-syllabus-state/1",
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "camps": {
     "架构师训练营": {
       "expertGoal": "",
@@ -61,14 +61,15 @@
     },
     "前端训练营": {
       "expertGoal": "",
-      "lastTopic": "AI写的代码，靠类型兜底",
+      "lastTopic": "组件库怎么设计才不被滥用",
       "covered": [
         "性能与体验",
         "浏览器与网络原理",
         "AI 视角与 AI 时代能力",
         "框架核心与原理·组件设计与复用",
         "前端安全与稳定性",
-        "TypeScript 与工程化"
+        "TypeScript 与工程化",
+        "前端架构与跨端"
       ]
     },
     "测试训练营": {
