@@ -865,6 +865,36 @@
       "no_issues": false,
       "regression_dims": [],
       "notes": "好：本机实跑PSM实验数字与口播逐项一致·学术源头可靠；坑：方法论术语被合规词表误命中致改稿重录（已改稿规避）；下次改：写稿阶段预扫合规词表，方法论术语主动换中性表达"
+    },
+    {
+      "episode": "64",
+      "date": "2026-12-02",
+      "title": "一个按钮组件，为什么写出几十种错法",
+      "camp": "前端训练营",
+      "tier": "M",
+      "scores": {
+        "content": 9.0,
+        "visual": 8.0,
+        "audio": 9.0,
+        "subtitle": 10.0,
+        "delivery": 9.0
+      },
+      "evidence": {
+        "content": "本机实跑枚举32组合/16非法50%+tsc真实TS2353/TS2322，content_depth PASS量化7.06/千字闭环5/5",
+        "visual": "15/15载体100%·代码/终端/柱状/对比表/流程图齐全·封面返工1处已复检",
+        "audio": "YunxiNeural固定音色·check_sync偏差0.06s·多音字apply4处restore零残留",
+        "subtitle": "111cues逐字一致·verify_burn 3点边界避让PASS·subtitle_band 15帧全净",
+        "delivery": "成片324.73s/10.7MB/1920x1080 h264+aac·全量合规0BLOCK/0WARN·发布包11项·7点目检全过"
+      },
+      "rework_count": 1,
+      "author_rejections": 0,
+      "gate_failures": 0,
+      "learning_ids": [
+        "L113"
+      ],
+      "no_issues": false,
+      "regression_dims": [],
+      "notes": ""
     }
   ]
 }
