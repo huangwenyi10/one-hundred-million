@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "next_id": 54,
+  "next_id": 55,
   "cards": [
     {
       "id": "SC001",
@@ -792,6 +792,21 @@
       "status": "valid",
       "used_in": [
         "63"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC054",
+      "claim": "互斥布尔状态应合并为单个 status 联合变量，避免 impossible state；配合 kind 判别属性形成 discriminated union，非法 props 组合在编译期被拦下",
+      "source": "React官方文档 choosing-the-state-structure + TypeScript官方Handbook Narrowing/Discriminated unions",
+      "level": "L1",
+      "version": "react.dev 2026-12-02抓取 / TS Handbook 2026-12-02抓取",
+      "conditions": "tsc strict 模式；本机实跑 Node v22.23.4 + TS 5.9.3，非法用例报 TS2353、漏分支 never 报 TS2322",
+      "verified_at": "2026-12-02",
+      "review_due": "2027-05-31",
+      "status": "valid",
+      "used_in": [
+        "一个按钮组件，为什么写出几十种错法(期号64)"
       ],
       "review_history": []
     }
