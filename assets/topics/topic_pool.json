@@ -791,7 +791,8 @@
         "aiAngle": "",
         "handsOn": true,
         "risk": "",
-        "status": "unused"
+        "status": "done",
+        "updatedAt": "2026-12-01T12:24:23"
       },
       {
         "id": "PRD-08",
