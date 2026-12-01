@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "next_id": 53,
+  "next_id": 54,
   "cards": [
     {
       "id": "SC001",
@@ -777,6 +777,21 @@
       "status": "valid",
       "used_in": [
         "提示词改到头，为什么还是错"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC053",
+      "claim": "PSM 四交点：OPP=Too Cheap∩Too Expensive 是阻力最小点而非利润最大，须结合销量×单位毛利才能定利润最大价；PMC=Too Cheap∩Expensive 下限，PME=Too Expensive∩Cheap 上限，IPP=Cheap∩Expensive 无差异点",
+      "source": "isoglu.com/insights/concepts/van-westendorp（reviewed 2026-10-28）+ Van Westendorp 1976 ESOMAR",
+      "level": "L2",
+      "version": "",
+      "conditions": "",
+      "verified_at": "2026-12-01",
+      "review_due": "2027-05-30",
+      "status": "valid",
+      "used_in": [
+        "63"
       ],
       "review_history": []
     }
