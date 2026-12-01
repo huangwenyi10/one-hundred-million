@@ -1014,7 +1014,7 @@
       },
       {
         "id": "FED-09",
-        "title": "组件库怎么设计才不被滥用",
+        "title": "一个按钮组件，为什么写出几十种错法",
         "dimension": "前端架构与跨端",
         "angle": "设计系统里的约束与自由度，边界怎么划",
         "tier": "M",
@@ -1023,7 +1023,9 @@
         "aiAngle": "",
         "handsOn": false,
         "risk": "",
-        "status": "unused"
+        "status": "done",
+        "updatedAt": "2026-12-02T00:03:37",
+        "doneTitle": "一个按钮组件，为什么写出几十种错法"
       },
       {
         "id": "FED-10",
