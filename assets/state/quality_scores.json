@@ -835,6 +835,36 @@
       "no_issues": false,
       "regression_dims": [],
       "notes": ""
+    },
+    {
+      "episode": "63",
+      "date": "2026-12-01",
+      "title": "定价别问用户愿意付多少钱",
+      "camp": "产品经理训练营",
+      "tier": "M",
+      "scores": {
+        "content": 9.0,
+        "visual": 8.0,
+        "audio": 9.0,
+        "subtitle": 10.0,
+        "delivery": 8.0
+      },
+      "evidence": {
+        "content": "content_depth_check PASS·量化5.37/千字·闭环5/5·本机实跑PSM四交点",
+        "visual": "bg_theme HTML+14帧PASS·visual_presence 13/14载体93%·subtitle_band 14帧全净·L104标题浅色/L112画面改词目检过",
+        "audio": "14段299.18s·check_sync PASS偏差0.05s·固定音色YunxiNeural",
+        "subtitle": "108cues·verify_burn PASS 3点·字幕==口播稿·去尾标点·单行不遮挡",
+        "delivery": "发布包11项·成片299.20s/10.2MB·合规0BLOCK/0WARN·抽帧5点目检过"
+      },
+      "rework_count": 1,
+      "author_rejections": 0,
+      "gate_failures": 0,
+      "learning_ids": [
+        "L112"
+      ],
+      "no_issues": false,
+      "regression_dims": [],
+      "notes": "好：本机实跑PSM实验数字与口播逐项一致·学术源头可靠；坑：方法论术语被合规词表误命中致改稿重录（已改稿规避）；下次改：写稿阶段预扫合规词表，方法论术语主动换中性表达"
     }
   ]
 }
