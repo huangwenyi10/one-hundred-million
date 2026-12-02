@@ -895,6 +895,38 @@
       "no_issues": false,
       "regression_dims": [],
       "notes": ""
+    },
+    {
+      "episode": "65",
+      "date": "2026-12-02",
+      "title": "接口测试数据，为什么要一人一份",
+      "camp": "测试训练营",
+      "tier": "M",
+      "scores": {
+        "content": 9.0,
+        "visual": 8.0,
+        "audio": 9.0,
+        "subtitle": 10.0,
+        "delivery": 8.0
+      },
+      "evidence": {
+        "content": "content_depth PASS 量化17.59/千字闭环5/5；双源L1 MS Learn Azure官方测试指南+faker.js官方README；本机实跑test_data_experiment.py对照实验数字逐项入稿",
+        "visual": "bg_theme HTML+16帧全净；visual_presence 13/16载体81%声明13=落实13；subtitle_band 16帧全净；目检发现并修复封面折行+重复%号(L115)",
+        "audio": "gen_sync_subs 16段288.19s固定音色YunxiNeural；check_sync偏差0.09s；多音字6处代理restore零残留",
+        "subtitle": "98条cue；verify_burn 3点水印字幕PASS边界避让；check_sync字幕==口播稿PASS",
+        "delivery": "成片288.20s/9.2MB/1920x1080 h264+aac；发布包封面双断言+三平台文案+标题标签+发布设置；全量合规0BLOCK/0WARN；目录测试营#14"
+      },
+      "rework_count": 1,
+      "author_rejections": 0,
+      "gate_failures": 1,
+      "learning_ids": [
+        "L114",
+        "L115",
+        "L116"
+      ],
+      "no_issues": false,
+      "regression_dims": [],
+      "notes": ""
     }
   ]
 }
