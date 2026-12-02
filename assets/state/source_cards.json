@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "next_id": 55,
+  "next_id": 57,
   "cards": [
     {
       "id": "SC001",
@@ -807,6 +807,36 @@
       "status": "valid",
       "used_in": [
         "一个按钮组件，为什么写出几十种错法(期号64)"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC055",
+      "claim": "共享测试数据是不稳定用例常见来源；每场景应独立数据集；追加时间戳/GUID避免碰撞；默认合成数据+脱敏；自动建删；凭据不硬编码",
+      "source": "Microsoft Learn Azure Well-Architected Framework · https://learn.microsoft.com/en-us/azure/well-architected/design-guides/testing",
+      "level": "L1",
+      "version": "抓取2026-12-02",
+      "conditions": "官方测试指南 Generate realistic test data 节",
+      "verified_at": "2026-12-02",
+      "review_due": "2027-05-31",
+      "status": "valid",
+      "used_in": [
+        "接口测试数据，为什么要一人一份"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC056",
+      "claim": "faker.seed同种子生成序列可复现；createRandomUser工厂函数每次生成新用户对象；MIT许可",
+      "source": "faker-js/faker 官方仓库 README · https://github.com/faker-js/faker/blob/next/README.md",
+      "level": "L1",
+      "version": "next分支 15569stars@2026-12-02",
+      "conditions": "seed方法+README示例；本机实跑验证",
+      "verified_at": "2026-12-02",
+      "review_due": "2027-05-31",
+      "status": "valid",
+      "used_in": [
+        "接口测试数据，为什么要一人一份"
       ],
       "review_history": []
     }
