@@ -927,6 +927,37 @@
       "no_issues": false,
       "regression_dims": [],
       "notes": ""
+    },
+    {
+      "episode": "66",
+      "date": "2026-12-03",
+      "title": "刚当管理者，前三个月别急着证明自己",
+      "camp": "管理训练营",
+      "tier": "M",
+      "scores": {
+        "content": 9.0,
+        "visual": 9.0,
+        "audio": 9.0,
+        "subtitle": 10.0,
+        "delivery": 8.0
+      },
+      "evidence": {
+        "content": "content_depth PASS 量化12.64/千字闭环5/5·双源L1 CCL+HBR·本机实跑first90_experiment.py对照先跑出差异",
+        "visual": "bg_theme PASS白底管理黄·visual_presence 11/13载体85%·subtitle_band 13帧全净",
+        "audio": "固定音色YunxiNeural·13段247.42s·多音字3处代理restore零残留",
+        "subtitle": "check_sync PASS偏差0.07s·字幕89条==口播稿·verify_burn 3点PASS",
+        "delivery": "全量合规0BLOCK/0WARN·发布就绪包·抽帧目检5点全过·返工1处语义错位已修复"
+      },
+      "rework_count": 1,
+      "author_rejections": 0,
+      "gate_failures": 2,
+      "learning_ids": [
+        "L117",
+        "L118"
+      ],
+      "no_issues": false,
+      "regression_dims": [],
+      "notes": "好：双源L1数字扎实·本机对照实验先跑差异再写稿·语义错位目检抓到并修复。坑：分段未按画面语义对齐致收束页错位·visual_plan表格格式踩坑。下次改：分段时逐段核对字幕与画面页语义一致；visual_plan一律标准markdown表格。"
     }
   ]
 }
