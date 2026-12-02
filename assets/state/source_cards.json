@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "next_id": 57,
+  "next_id": 59,
   "cards": [
     {
       "id": "SC001",
@@ -837,6 +837,36 @@
       "status": "valid",
       "used_in": [
         "接口测试数据，为什么要一人一份"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC057",
+      "claim": "CCL：20%新任管理者被下属评为表现差、26%上任自认没准备好、近60%转岗前无培训、50%管理者被评为无效；核心是身份转变（成功从个人贡献转为通过他人）",
+      "source": "Center for Creative Leadership《Developing New Managers》ccl.org/articles/leading-effectively-articles/prepare-first-time-leaders-success/",
+      "level": "L1",
+      "version": "2022-08-16",
+      "conditions": "机构官方一手调研",
+      "verified_at": "2026-12-03",
+      "review_due": "2027-06-01",
+      "status": "valid",
+      "used_in": [
+        "期号66"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC058",
+      "claim": "新领导别急于快速拍板证明自己，应先听观察学习并接触多方信息源；新经理常见错：不懂授权、假装都懂、不主动求反馈",
+      "source": "Harvard Business Review 三篇（New Leaders Make Decisions Slowly 2019-10 / 5 Mistakes New Managers Make 2023-05-17 / New Managers Don't Have to Have All the Answers 2015-09）",
+      "level": "L1",
+      "version": "2019/2023/2015",
+      "conditions": "机构官方",
+      "verified_at": "2026-12-03",
+      "review_due": "2027-06-01",
+      "status": "valid",
+      "used_in": [
+        "期号66"
       ],
       "review_history": []
     }
