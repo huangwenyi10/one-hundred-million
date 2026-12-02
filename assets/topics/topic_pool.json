@@ -1176,7 +1176,8 @@
         "aiAngle": "",
         "handsOn": true,
         "risk": "",
-        "status": "unused"
+        "status": "done",
+        "updatedAt": "2026-12-02T12:19:07"
       },
       {
         "id": "TST-06",
