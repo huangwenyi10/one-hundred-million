@@ -958,6 +958,38 @@
       "no_issues": false,
       "regression_dims": [],
       "notes": "好：双源L1数字扎实·本机对照实验先跑差异再写稿·语义错位目检抓到并修复。坑：分段未按画面语义对齐致收束页错位·visual_plan表格格式踩坑。下次改：分段时逐段核对字幕与画面页语义一致；visual_plan一律标准markdown表格。"
+    },
+    {
+      "episode": "67",
+      "date": "2026-12-03",
+      "title": "AI 时代，怎么判断技能会不会贬值",
+      "camp": "软技能训练营",
+      "tier": "M",
+      "scores": {
+        "content": 9.0,
+        "visual": 9.0,
+        "audio": 9.0,
+        "subtitle": 10.0,
+        "delivery": 8.0
+      },
+      "evidence": {
+        "content": "content_depth WARN量化10.24/千字闭环5/5·本机实跑6技能方向自检6/6·合规改稿1轮",
+        "visual": "bg_theme PASS·visual_presence 12/14载体86%·subtitle_band 14帧全净·目检封面/柱状/对比表/终端/流程页全过",
+        "audio": "TTS 274.58s·check_sync偏差0.06s·94cues",
+        "subtitle": "verify_burn三点全过·字幕==口播稿·代理字零残留·单行不遮挡",
+        "delivery": "发布包11项·全量合规0BLOCK/0WARN·成片待Step7审核未发布"
+      },
+      "rework_count": 1,
+      "author_rejections": 0,
+      "gate_failures": 3,
+      "learning_ids": [
+        "L119",
+        "L120",
+        "L121"
+      ],
+      "no_issues": false,
+      "regression_dims": [],
+      "notes": ""
     }
   ]
 }
