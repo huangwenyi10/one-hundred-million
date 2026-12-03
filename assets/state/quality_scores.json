@@ -990,6 +990,36 @@
       "no_issues": false,
       "regression_dims": [],
       "notes": ""
+    },
+    {
+      "episode": "68",
+      "date": "2026-12-04",
+      "title": "事件驱动解耦，代价藏在哪",
+      "camp": "架构师训练营",
+      "tier": "M",
+      "scores": {
+        "content": 9.0,
+        "visual": 8.0,
+        "audio": 9.0,
+        "subtitle": 10.0,
+        "delivery": 8.0
+      },
+      "evidence": {
+        "content": "content_depth PASS 量化4.98/千字·闭环5/5·双源L1微软+AWS官方·本机实跑eda_cost_experiment.py扣款2vs1/库存-1vs0",
+        "visual": "bg_theme PASS白底·visual_presence 13/15载体87%·subtitle_band 15帧全净·terminal深底修复后目检可读",
+        "audio": "gen_sync_subs 15段396.24s·check_sync PASS偏差0.06s·固定音色YunxiNeural",
+        "subtitle": "129 cues·check_sync PASS字幕==口播稿·verify_burn 3点全过·sub_clean末尾标点清零",
+        "delivery": "全量合规0BLOCK/0WARN·发布包11项·封面bbox双断言"
+      },
+      "rework_count": 1,
+      "author_rejections": 0,
+      "gate_failures": 0,
+      "learning_ids": [
+        "L122"
+      ],
+      "no_issues": false,
+      "regression_dims": [],
+      "notes": ""
     }
   ]
 }
