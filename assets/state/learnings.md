@@ -1230,3 +1230,10 @@
 - **防复发清单命中**：L118/P004 标准 markdown 表格（行首行尾 |、封面/CTA 标—，声明12=落实12 PASS）；L114 来源行抬 bottom:182（初版 104 致 5 帧字幕带 FAIL，抬后 14 帧全净）；多音字 2 处代理（为→味、差→插）restore 零残留；L107 mark 不带中文 reason（SFT-12 done 回填成功）；L112 量化点用阿拉伯数字（10.24/千字 PASS）。
 - **本机实跑**：skill_value_experiment.py 两维判断框架（6 技能方向自检 6/6、同岗两做法差 75 分），口播数字与实跑逐项一致；明确标注教学示意模型·参数假设·非真实调研数据。
 - **提议状态**：P001/P002/P003/P004 仍 pending_author，未自动改技能规则。
+
+### L122 [排版规则] template 无 .terminal 样式致终端块浅字浅底不可读（fixed）
+- **现象**：期号68 页8 终端块用 `.terminal .code-line`，但 slide-template.html 未定义 `.terminal`；`.code-line` 默认浅色字 #D7E0F5 落在 .diagram-stage 浅灰底上，目检几乎看不清，违反第37条可读性硬标准。
+- **根因**：模板 `.code-line` 浅色字是为深色代码底设计的；在白底营里若把终端/代码块放进 `.diagram-stage`（浅底面板）而不显式加深色容器，字色与底色同亮。自动门禁（bg_theme/visual_presence/subtitle_band）都查不出——只查背景白、载体在位、字幕带，不查代码块字底对比度。
+- **修复**：在 make_ppt.py 的 head 注入 `.terminal{background:#0E1A2B;...}` + `.terminal .code-line{color:#E6EDF7}` + `.prompt{color:#4ADE80}`，重导帧目检 PASS；同步重合成重烧 verify_burn PASS。
+- **防复发点**：白底营凡用 terminal/code-block 展示代码或命令输出，必须在 PPT 里显式给深色代码底（模板未内置 .terminal/.code-block 深底），写完导帧后目检代码块字底对比度；这是自动化门禁的盲区，只能人眼兜底。
+- **状态**：fixed（本期重导帧目检 PASS）。
