@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "next_id": 61,
+  "next_id": 63,
   "cards": [
     {
       "id": "SC001",
@@ -897,6 +897,36 @@
       "status": "valid",
       "used_in": [
         "AI 时代，怎么判断技能会不会贬值"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC061",
+      "claim": "事件驱动架构以最终一致性/至少一次投递/顺序不保证为代价换取生产者消费者解耦",
+      "source": "Microsoft Learn Event-driven architecture style + AWS SQS at-least-once delivery",
+      "level": "L1",
+      "version": "官方一手·抓取2026-12-04",
+      "conditions": "docs.aws.amazon.com/SQS at-least-once·learn.microsoft.com EDA challenges",
+      "verified_at": "2026-12-04",
+      "review_due": "2027-06-02",
+      "status": "valid",
+      "used_in": [
+        "事件驱动解耦，代价藏在哪"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC062",
+      "claim": "至少一次投递+乱序通道下裸消费者扣款2次/库存-1，加幂等键去重+序号排序后扣款1次/库存0（教学示意参数）",
+      "source": "本机实跑 eda_cost_experiment.py",
+      "level": "L5",
+      "version": "Python3标准库·种子20261204·2026-12-04",
+      "conditions": "教学示意参数·非真实系统数据·发布/eda_cost_experiment_output.txt",
+      "verified_at": "2026-12-04",
+      "review_due": "2027-06-02",
+      "status": "valid",
+      "used_in": [
+        "事件驱动解耦，代价藏在哪"
       ],
       "review_history": []
     }
