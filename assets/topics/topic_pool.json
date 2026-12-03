@@ -1680,7 +1680,8 @@
         "aiAngle": "本题即 AI 主线",
         "handsOn": false,
         "risk": "涉趋势判断，须标明是分析而非事实",
-        "status": "unused"
+        "status": "done",
+        "updatedAt": "2026-12-03T12:18:26"
       },
       {
         "id": "SFT-13",
