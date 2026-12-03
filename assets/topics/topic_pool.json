@@ -177,7 +177,8 @@
         "aiAngle": "",
         "handsOn": false,
         "risk": "",
-        "status": "unused"
+        "status": "done",
+        "updatedAt": "2026-12-04T00:04:15"
       },
       {
         "id": "ARC-13",
