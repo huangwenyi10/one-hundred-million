@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "next_id": 66,
+  "next_id": 68,
   "cards": [
     {
       "id": "SC001",
@@ -972,6 +972,36 @@
       "status": "valid",
       "used_in": [
         "期号69"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC066",
+      "claim": "严重不平衡数据集（正例1%）上，全预测负类可得99%准确率却毫无用处；应改用精确率/召回率/F1/平衡准确率",
+      "source": "Google ML Crash Course·分类指标 https://developers.google.com/machine-learning/crash-course/classification/accuracy",
+      "level": "L1",
+      "version": "在线课程页 抓取2026-12-04",
+      "conditions": "二分类·正例占比1%·阈值固定",
+      "verified_at": "2026-12-05",
+      "review_due": "2027-06-03",
+      "status": "valid",
+      "used_in": [
+        "ep70"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC067",
+      "claim": "balanced_accuracy_score = 各类召回率宏平均，避免不平衡数据集上虚高的性能估计",
+      "source": "scikit-learn 1.4 model_evaluation https://scikit-learn.org/1.4/modules/model_evaluation.html",
+      "level": "L1",
+      "version": "1.4",
+      "conditions": "二分类·平衡准确率=敏感度与特异度算术平均",
+      "verified_at": "2026-12-05",
+      "review_due": "2027-06-03",
+      "status": "valid",
+      "used_in": [
+        "ep70"
       ],
       "review_history": []
     }
