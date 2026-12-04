@@ -1020,6 +1020,36 @@
       "no_issues": false,
       "regression_dims": [],
       "notes": ""
+    },
+    {
+      "episode": "69",
+      "date": "2026-12-04",
+      "title": "一张宽表几十个部门用，成本怎么摊",
+      "camp": "大数据训练营",
+      "tier": "M",
+      "scores": {
+        "content": 9.0,
+        "visual": 9.0,
+        "audio": 9.0,
+        "subtitle": 10.0,
+        "delivery": 9.0
+      },
+      "evidence": {
+        "content": "content_depth PASS 1187字/2.6量化每千字/闭环5/5；双源L1 AWS标签文档+FinOps框架；本机实跑三口径分摊合计自校验通过",
+        "visual": "15页PPT白底蓝accent；bg_theme HTML+15帧PASS；visual_presence 13/15=87%；subtitle_band 15帧全净；抽帧t=1/60/95/165/200/245目检全过",
+        "audio": "gen_sync_subs 15段250.27s/94cues；固定音色YunxiNeural；check_sync PASS偏差0.07s；多音字4抽检0需代理",
+        "subtitle": "check_sync PASS字幕==口播稿94条无重叠；verify_burn 3点避让水印+字幕均OK；sub_clean末尾标点清零",
+        "delivery": "全量合规0BLOCK/0WARN；发布包11项；目录大数据营#37；audit 0漏登；封面kicker贴水印略近未重叠登记L123"
+      },
+      "rework_count": 0,
+      "author_rejections": 0,
+      "gate_failures": 0,
+      "learning_ids": [
+        "L123"
+      ],
+      "no_issues": false,
+      "regression_dims": [],
+      "notes": ""
     }
   ]
 }
