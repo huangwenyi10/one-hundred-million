@@ -1250,3 +1250,16 @@
 - **防复发清单命中**：L118/P004 visual_plan 标准 markdown 表格行首行尾 |、封面/CTA 标—（声明13=落实13 PASS）；L104 标题强调浅色类 .hl-title；L047/L076 来源行 top:170 不压内容；L112 量化点用阿拉伯数字（41.7%/7552/3316，content_depth 2.6/千字 PASS）；L107 mark 不带中文 reason；多音字 4 处均抽检（系统/数据读对）无需代理，无 restore 步骤。
 - **本机实跑**：cost_alloc_experiment.py（纯标准库 fractions 精确分摊），三口径分摊合计均等于共享成本 14000（自校验通过）；口播数字与实跑逐项一致；全程标注教学示意模型·参数假设·非真实账单。
 - **提议状态**：P001/P002/P003/P004 仍 pending_author，未自动改技能规则。
+
+### L124 [排版规则] code-block 用裸换行被 HTML 折叠成一行溢出（fixed）
+- **现象**：期号70 四个公式页（P2/P7/P8/P11）导帧目检发现，代码块内用 Python 三引号多行字符串写的公式，全部挤在同一行并横向溢出代码框——自动化门禁（bg_theme/visual_presence/subtitle_band）全查不出（只查背景白/载体在位/字幕带，不查代码块内部折行）。
+- **根因**：HTML 默认把源码里的 `\n` 折叠成空格；模板 `.code-block` 只是容器，真正带 `white-space:pre` 的是 `.code-line` 子元素。历史 make_ppt.py 用 `<div class="code-block">裸文本\n多行</div>`，未拆成 `.code-line`。
+- **修复**：make_ppt.py 新增 `codelines()` helper，把每行包成 `<div class="code-line">`（行内公式高亮用 `<span class="hl">`），重写四个公式页后重导帧目检逐行清晰、深底浅字可读、无溢出；重合成重烧 verify_burn PASS。
+- **防复发点**：凡用 `.code-block` 上屏代码/公式，必须用 `.code-line` 逐行（模板已带 white-space:pre + 深底 #0A0E1F），禁止在 `.code-block` 内写裸换行文本；导帧后目检代码块逐行可读（与 L122 字底对比度同族，自动门禁盲区）。
+- **状态**：fixed（本期重导帧目检 PASS）。
+
+### 本轮其他（备查·期号70）
+- **返工 1 轮**（L124 代码块裸换行，目检发现），门禁 FAIL 0 次，作者打回 0；全量合规 0 BLOCK / 0 WARN。
+- **防复发清单命中**：L118/P004 visual_plan 标准 markdown 表格行首行尾 |、封面/CTA 标—（声明12=落实12 PASS）；L104 标题强调浅色类 .hl-title；L047/L076 来源行 top:170 不压内容；L112 量化点用阿拉伯数字（99%/96%/92.66%/8.32%，content_depth 10.2/千字 PASS）；L107 mark 不带中文 reason（AI-02 done 回填成功）；多音字代理 2 处（因为/为了→未）restore 零残留；L123 封面 kicker 6 字避开水印。
+- **本机实跑**：accuracy_trap_experiment.py（纯标准库 seed=20261205），废模型准确率99%召回0% vs 真模型门槛0.5准确率89.38%召回96%，阈值0.5→0.9精确率升召回降；口播数字与实跑逐项一致；全程标注教学示意合成数据·非真实病人数据。
+- **提议状态**：P001/P002/P003/P004 仍 pending_author，未自动改技能规则。
