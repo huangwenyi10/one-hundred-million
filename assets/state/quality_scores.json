@@ -1050,6 +1050,36 @@
       "no_issues": false,
       "regression_dims": [],
       "notes": ""
+    },
+    {
+      "episode": "70",
+      "date": "2026-12-05",
+      "title": "准确率99%，为什么模型没用",
+      "camp": "AI 训练营",
+      "tier": "M",
+      "scores": {
+        "content": 9.0,
+        "visual": 8.0,
+        "audio": 9.0,
+        "subtitle": 10.0,
+        "delivery": 9.0
+      },
+      "evidence": {
+        "content": "content_depth PASS 1373字M档·量化10.2/千字·闭环5/5·双源L1 Google官方+scikit-learn1.4·本机seed20261205实跑逐项一致",
+        "visual": "14页白底酒红·bg_theme HTML+14帧PASS·visual_presence 12/14载体86%·subtitle_band 14帧全净；L124代码块裸换行返工1轮目检修复",
+        "audio": "固定音色zh-CN-YunxiNeural·14段276.31s/102cues·check_sync PASS偏差0.07s·多音字2处代理restore零残留",
+        "subtitle": "check_sync PASS字幕==口播稿·verify_burn 3点避让t=22.10/138.12/254.64水印+字幕OK·102条单行",
+        "delivery": "发布包8项含封面4x3/3x4 bbox双断言·三平台文案·全量合规0BLOCK/0WARN·抽帧5点目检全过"
+      },
+      "rework_count": 1,
+      "author_rejections": 0,
+      "gate_failures": 0,
+      "learning_ids": [
+        "L124"
+      ],
+      "no_issues": false,
+      "regression_dims": [],
+      "notes": ""
     }
   ]
 }
