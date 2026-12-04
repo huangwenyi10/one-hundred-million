@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "next_id": 63,
+  "next_id": 66,
   "cards": [
     {
       "id": "SC001",
@@ -927,6 +927,51 @@
       "status": "valid",
       "used_in": [
         "事件驱动解耦，代价藏在哪"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC063",
+      "claim": "AWS 成本分配标签分 AWS 生成(aws:前缀)与自定义(user前缀)两类，需分别激活，激活最多 24 小时才出现在账单控制台；激活后按标签分组生成 CSV 成本分配报告，含已打标与未打标资源，期末总额与 Bills 页对平",
+      "source": "AWS 官方文档 Organizing and tracking costs using AWS cost allocation tags (docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html)",
+      "level": "L1",
+      "version": "抓取 2026-12-04",
+      "conditions": "AWS Billing；标签激活最长 24h",
+      "verified_at": "2026-12-04",
+      "review_due": "2027-06-02",
+      "status": "valid",
+      "used_in": [
+        "期号69"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC064",
+      "claim": "AWS 2025-12-15 起支持用员工属性(成本中心/分部/组织/部门)做成本分配：导入 IAM Identity Center → 在账单控制台启用为成本分配标签 → 用户访问应用时用量和成本自动带属性 → 在 Cost Explorer 与 CUR 2.0 按团队分析；不含 GovCloud(US)与中国(北京/宁夏)区域",
+      "source": "AWS whats-new 2025-12-15 Announcing cost allocation using users' attributes",
+      "level": "L1",
+      "version": "2025-12-15",
+      "conditions": "IAM Identity Center；不含 GovCloud 与中国区",
+      "verified_at": "2026-12-04",
+      "review_due": "2027-06-02",
+      "status": "valid",
+      "used_in": [
+        "期号69"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC065",
+      "claim": "FinOps Foundation Allocation 框架：策略三分——Allocation Strategy(showback/chargeback)、Tagging Strategy、Shared Cost Strategy；共享成本可用 fixed/proportional/proxy metric 分摊；早期实践可用 informed ignore(明确决定由中央预算承担共享成本)，不追求一次性全摊",
+      "source": "FinOps Foundation 官方 Framework · Allocation capability (finops.org/framework/capabilities/cost-allocation)",
+      "level": "L1",
+      "version": "抓取 2026-12-04",
+      "conditions": "FinOps Framework；按组织成熟度选择分摊层级",
+      "verified_at": "2026-12-04",
+      "review_due": "2027-06-02",
+      "status": "valid",
+      "used_in": [
+        "期号69"
       ],
       "review_history": []
     }
