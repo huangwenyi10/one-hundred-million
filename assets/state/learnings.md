@@ -1237,3 +1237,16 @@
 - **修复**：在 make_ppt.py 的 head 注入 `.terminal{background:#0E1A2B;...}` + `.terminal .code-line{color:#E6EDF7}` + `.prompt{color:#4ADE80}`，重导帧目检 PASS；同步重合成重烧 verify_burn PASS。
 - **防复发点**：白底营凡用 terminal/code-block 展示代码或命令输出，必须在 PPT 里显式给深色代码底（模板未内置 .terminal/.code-block 深底），写完导帧后目检代码块字底对比度；这是自动化门禁的盲区，只能人眼兜底。
 - **状态**：fixed（本期重导帧目检 PASS）。
+
+### L123 [排版规则] 封面 kicker 贴左上角水印略近（open·不返工）
+- **现象**：期号69 封面页 kicker「调优实战与成本控制」从 x≈148px 起，左上角水印「作者：@Map」占到 x≈130px，两者相距仅约 18px；未重叠、verify_burn 水印/字幕均 OK，但视觉略拥挤。
+- **根因**：模板 `.slide-head` 的 kicker 从标准 left 起排，未针对水印安全区（横向约 25%）做大间距；此前各期封面 kicker 较短未暴露，本期 kicker 字数偏多（10 字）贴近水印。
+- **修复**：本期不返工（未重叠、不违规，维度词非训练营名/期号）；后续封面 kicker 若超过 8 字，改用 `.slide.cover .slide-head .kicker{left:340px}` 或缩短 kicker 文案。
+- **防复发点**：封面 kicker 长度 ≥8 字时，导帧后目检其与左上角水印的间距，留 ≥30px。
+- **状态**：open（本期规避放行，未改模板）。
+
+### 本轮其他（备查·期号69）
+- **返工 0 轮**，门禁 FAIL 0 次，作者打回 0；全量合规 0 BLOCK / 0 WARN。
+- **防复发清单命中**：L118/P004 visual_plan 标准 markdown 表格行首行尾 |、封面/CTA 标—（声明13=落实13 PASS）；L104 标题强调浅色类 .hl-title；L047/L076 来源行 top:170 不压内容；L112 量化点用阿拉伯数字（41.7%/7552/3316，content_depth 2.6/千字 PASS）；L107 mark 不带中文 reason；多音字 4 处均抽检（系统/数据读对）无需代理，无 restore 步骤。
+- **本机实跑**：cost_alloc_experiment.py（纯标准库 fractions 精确分摊），三口径分摊合计均等于共享成本 14000（自校验通过）；口播数字与实跑逐项一致；全程标注教学示意模型·参数假设·非真实账单。
+- **提议状态**：P001/P002/P003/P004 仍 pending_author，未自动改技能规则。
