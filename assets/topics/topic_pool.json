@@ -424,7 +424,8 @@
         "aiAngle": "",
         "handsOn": true,
         "risk": "",
-        "status": "unused"
+        "status": "done",
+        "updatedAt": "2026-12-04T12:13:29"
       },
       {
         "id": "BIG-14",
