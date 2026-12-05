@@ -794,7 +794,8 @@
         "hook": "反直觉",
         "aiAngle": "",
         "handsOn": false,
-        "status": "unused"
+        "status": "done",
+        "updatedAt": "2026-12-05T12:26:10"
       },
       {
         "id": "PRD-07",
