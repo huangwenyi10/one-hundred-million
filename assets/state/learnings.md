@@ -1263,3 +1263,44 @@
 - **防复发清单命中**：L118/P004 visual_plan 标准 markdown 表格行首行尾 |、封面/CTA 标—（声明12=落实12 PASS）；L104 标题强调浅色类 .hl-title；L047/L076 来源行 top:170 不压内容；L112 量化点用阿拉伯数字（99%/96%/92.66%/8.32%，content_depth 10.2/千字 PASS）；L107 mark 不带中文 reason（AI-02 done 回填成功）；多音字代理 2 处（因为/为了→未）restore 零残留；L123 封面 kicker 6 字避开水印。
 - **本机实跑**：accuracy_trap_experiment.py（纯标准库 seed=20261205），废模型准确率99%召回0% vs 真模型门槛0.5准确率89.38%召回96%，阈值0.5→0.9精确率升召回降；口播数字与实跑逐项一致；全程标注教学示意合成数据·非真实病人数据。
 - **提议状态**：P001/P002/P003/P004 仍 pending_author，未自动改技能规则。
+
+### L125 [排版规则] visual_plan 声明 card-grid 致声明>落实 FAIL（fixed）
+- **现象**：期号71 首次 visual_presence 报「声明13段载体，PPT只落实12页」BLOCK——段3用 .card-grid，脚本载体识别清单不含 card-grid。
+- **根因**：与 L121 同根因（第2次）：脚本识别 class 为 code-block/terminal/diagram-grid/nodebox/flow/timeline/bars/cmp/stat，card-grid 不计入；visual_plan 却把这段声明为载体。
+- **修复**：段3 从 card-grid 改为 diagram-grid+nodebox（真正补载体），重导帧复跑 PASS（13/15 载体）。
+- **防复发点**：visual_plan 声明载体时只用脚本识别 class，card-grid/split/hero 不计入；L121 同根因已 2 次，考虑蒸馏为"写 plan 前先跑脚本清单校验"。
+- **状态**：fixed（本期补载体复跑 PASS，同根因第2次）。
+
+### L126 [排版规则] 裸 diagram-grid 无 stage 包裹致 nodebox 撑满全宽、采样落淡紫底 FAIL（fixed）
+- **现象**：bg_theme 帧层抽检 page_08 FAIL，采样点 (70,400)/(1850,400) 为 #E5DCF9（淡紫）非近白；内容页整片被淡紫 nodebox 覆盖。
+- **根因**：模板 .diagram-row .nodebox{flex:1} 会等分撑满父容器；第8/9/12页用了裸 .diagram-grid（height/width:100%）直接挂在 slide 下，没有 .diagram-stage 包裹（stage 有 left/right:120px 限宽），nodebox 撑满整屏，左右边缘采样落在淡紫节点底上。
+- **修复**：三页补 .diagram-stage 包裹 + 闭合 div，重导帧 bg_theme 15帧全近白 PASS。
+- **防复发点**：凡用 .diagram-grid/.flow 的页必须外层套 .diagram-stage（限宽 left/right:120 + padding），禁止裸挂 slide 下；与 L019/L023（nodebox 等分宽度）同族。
+- **状态**：fixed（本期重导帧 PASS）。
+
+### L127 [排版规则] code-block 置于 slide 顶层覆盖绝对定位标题带（fixed）
+- **现象**：代码页（段13）目检发现标题带被代码块盖住，画面顶部直接是代码、看不到 kicker/title。
+- **根因**：裸 <div class="code-block"> 在 slide 下从 top:0 开始，覆盖了 position:absolute 的 .slide-head（top:0,height:150）；模板已有 .slide.code-page + .code-wrap（top:268px）专用结构但未使用。
+- **修复**：改用 <section class="slide code-page"> + <div class="code-wrap"> 包裹 code-block，注入 .code-wrap 定位，重导帧标题带正常显示。
+- **防复发点**：代码页必须用模板 .slide.code-page + .code-wrap 结构，禁止裸 code-block 挂 slide 下；自动门禁（bg_theme/visual_presence/subtitle_band）查不出此类遮挡，导帧后目检兜底。
+- **状态**：fixed（本期重导帧目检 PASS）。
+
+### L128 [排版规则] 白底上调色板两处不可读：标题带强调紫压紫 + stat大数字浅紫（fixed）
+- **现象**：①数据页标题强调字用 var(--accent) 深紫，压在紫渐变标题带上几乎看不见（L104 同根因第2次）；②.stat .num 模板用渐变(hilite→accent)+透明字+浅描边，白底上顶部浅紫 #F3E8FF 不可读。
+- **根因**：①标题带本身是 accent→hilite 紫渐变，强调字再用 accent 即同色系压同色系；②.stat .num 的 background-clip:text 渐变机制在 Chrome 无头导出时浅色端落在白底上，对比度不足。
+- **修复**：①全局 CSS .slide-head .title b{color:#FFFFFF!important}（封面例外用 accent）；②.stat .num 放弃组件、改用普通 <div><b style="color:#8B2BFF">632</b></div> 深紫实色，像素复检 #8B2BFF 17891px。
+- **防复发点**：标题带上的强调字一律白色系（白底封面才用 accent）；stat 大数字在白底营禁用模板渐变 num 组件，直接显式深紫实色；两者均属自动门禁盲区（只查背景白/载体/字幕带，不查字底对比），导帧后目检。
+- **状态**：fixed（本期重导帧像素复检 PASS）。
+
+### L129 [排版规则] 来源行贴字幕带致视觉拥挤（fixed）
+- **现象**：代码页 t200 帧目检发现来源行两行灰字（y≈810/845）与字幕（y≈925）间距不足、视觉贴在一起，verify_burn 判 PASS 但观感差。
+- **根因**：来源行 bottom:182（y≈880）在字幕带上沿 925 之上仅 45px，代码页又有 code-note 第二行，两行叠加更挤。
+- **修复**：来源行 bottom:182→214（y≈810），code-wrap bottom:200→230，重导帧重合成重烧；复检来源行与字幕间距 ≥80px。
+- **防复发点**：含来源行/code-note 的页 bottom 统一 ≥210；verify_burn 只判字幕本体不被压，不判"上方文字贴字幕"，须目检间距。
+- **状态**：fixed（本期重导帧重烧 PASS）。
+
+### 本轮其他（备查·期号71）
+- **返工 2 轮**（①visual_presence card-grid FAIL；②bg_theme 帧层 stage 包裹 FAIL），目检发现 4 处（代码页标题覆盖、标题带强调色、stat 大数字浅紫、来源行贴字幕），均重导帧重合成重烧 verify PASS；门禁 FAIL 2 次、作者打回 0；全量合规 0 BLOCK / 0 WARN。
+- **防复发清单命中**：L118/P004 visual_plan 标准 markdown 表格行首行尾 |、封面/CTA 标—（声明13=落实13 PASS）；L123 封面 kicker 加 padding-left:90px 避开水印；L112 量化点用阿拉伯数字（632/5-16/74%/2.5倍/20%/59%/13人/89%/86%，content_depth 12.37/千字 PASS）；L107 mark 不带中文 reason；多音字 7 处代理（载→再×2/为→未×3/差→插×2）restore 零残留；L119 合规预扫无绝对化/焦虑词字面。
+- **本机实跑**：b2b_req_check.py（纯标准库 12 检查点），C端式 0/12 vs B端式 12/12，教学示意非真实数据；口播数字与实跑逐项一致。
+- **提议状态**：P001/P002/P003/P004 仍 pending_author，未自动改技能规则。
