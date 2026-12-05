@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "next_id": 68,
+  "next_id": 70,
   "cards": [
     {
       "id": "SC001",
@@ -1002,6 +1002,36 @@
       "status": "valid",
       "used_in": [
         "ep70"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC068",
+      "claim": "B2B采购团5-16人跨4职能，74%出现目标冲突，达成共识者高质量成交可能性2.5倍；按采购团定制内容对共识+20%，按个人定制-59%",
+      "source": "Gartner官方新闻稿 https://www.gartner.com/en/newsroom/press-releases/2025-05-07-gartner-sales-survey-finds-74-percent-of-b2b-buyer-teams-demonstrate-unhealthy-conflict-during-the-decision-process",
+      "level": "L1",
+      "version": "2025-05-07",
+      "conditions": "样本632名B2B买家·调研2024-08~09",
+      "verified_at": "2026-12-05",
+      "review_due": "2027-06-03",
+      "status": "valid",
+      "used_in": [
+        "B端需求，为什么不能照着C端写"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC069",
+      "claim": "B2B采购平均13人参与决策，89%涉及2个以上部门，86%采购一度停滞",
+      "source": "Forrester官方新闻稿 https://www.forrester.com/press-newsroom/forrester-the-state-of-business-buying-2024/",
+      "level": "L1",
+      "version": "2024-12-04",
+      "conditions": "样本16000+全球商业买家",
+      "verified_at": "2026-12-05",
+      "review_due": "2027-06-03",
+      "status": "valid",
+      "used_in": [
+        "B端需求，为什么不能照着C端写"
       ],
       "review_history": []
     }
