@@ -1080,6 +1080,40 @@
       "no_issues": false,
       "regression_dims": [],
       "notes": ""
+    },
+    {
+      "episode": "71",
+      "date": "2026-12-05",
+      "title": "B端需求，为什么不能照着C端写",
+      "camp": "产品经理训练营",
+      "tier": "M",
+      "scores": {
+        "content": 9.0,
+        "visual": 8.0,
+        "audio": 9.0,
+        "subtitle": 10.0,
+        "delivery": 9.0
+      },
+      "evidence": {
+        "content": "content_depth PASS 12.37量化/千字·闭环5/5·Gartner+Forrester双源L1·本机实跑b2b_req_check.py C端式0/12 vs B端式12/12",
+        "visual": "bg_theme HTML+15帧PASS·visual_presence 13/15载体87%·subtitle_band 15帧全净·目检修4处（stage包裹/代码页标题/标题带对比/stat大数字/来源行）",
+        "audio": "check_sync PASS偏差0.05s·15段258.46s·87cues·YunxiNeural固定音色·多音字7处代理restore零残留",
+        "subtitle": "verify_burn PASS 3点避让·字幕==口播稿逐字一致·单行不遮挡",
+        "delivery": "成片258.47s/8.5MB/1920×1080 h264+aac·合规0BLOCK/0WARN·发布包10件"
+      },
+      "rework_count": 2,
+      "author_rejections": 0,
+      "gate_failures": 2,
+      "learning_ids": [
+        "L125",
+        "L126",
+        "L127",
+        "L128",
+        "L129"
+      ],
+      "no_issues": false,
+      "regression_dims": [],
+      "notes": ""
     }
   ]
 }
