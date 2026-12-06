@@ -1146,6 +1146,36 @@
       "no_issues": false,
       "regression_dims": [],
       "notes": "本机实跑Node强制GC复现内存泄漏真实数据；返工2处均目检发现（柱高/来源行重叠），自动门禁盲区；P001-P004仍pending_author未自动改规则"
+    },
+    {
+      "episode": "73",
+      "date": "2026-12-07",
+      "title": "UI 自动化，为什么总在返工",
+      "camp": "测试训练营",
+      "tier": "M",
+      "scores": {
+        "content": 9.0,
+        "visual": 8.0,
+        "audio": 9.0,
+        "subtitle": 10.0,
+        "delivery": 9.0
+      },
+      "evidence": {
+        "content": "content_depth_check PASS 1624字7.3量化点/千字闭环5/5双源L1 Fowler+Google",
+        "visual": "20页全营白底测试青·bg_theme HTML+20帧PASS·visual_presence 20/20载体100%·目检修来源行压nodebox(L133)",
+        "audio": "gen_sync_subs 20段338.09s/110cues·check_sync PASS偏差0.07s·固定音色YunxiNeural·多音字代理3处restore零残留",
+        "subtitle": "verify_burn PASS 3点水印字幕OK·字幕110条逐字一致·subtitle_band 20帧全净·单行不遮挡",
+        "delivery": "成片338.10s/11.4MB/1920x1080·全量合规0BLOCK/0WARN·发布包11项·目录测试营#15·成片待作者审核"
+      },
+      "rework_count": 1,
+      "author_rejections": 0,
+      "gate_failures": 0,
+      "learning_ids": [
+        "L133"
+      ],
+      "no_issues": false,
+      "regression_dims": [],
+      "notes": "好:本机实跑模拟三笔账数字清晰可复现/双源L1权威;坑:diagram-stage内来源行bottom基准错压nodebox(自动门禁盲区靠目检发现);下次改:make_ppt.py固定给stage内src-note scoped bottom22px"
     }
   ]
 }
