@@ -1114,6 +1114,38 @@
       "no_issues": false,
       "regression_dims": [],
       "notes": ""
+    },
+    {
+      "episode": "72",
+      "date": "2026-12-06",
+      "title": "内存泄漏，怎么复现给你看",
+      "camp": "前端训练营",
+      "tier": "M",
+      "scores": {
+        "content": 9.0,
+        "visual": 8.0,
+        "audio": 9.0,
+        "subtitle": 10.0,
+        "delivery": 9.0
+      },
+      "evidence": {
+        "content": "content_depth PASS·量化12.77/千字·闭环5/5·具名案例+踩坑复盘",
+        "visual": "14/14载体100%·bg_theme HTML+14帧PASS·目检修柱高+来源行重叠2处",
+        "audio": "gen_sync_subs 14段292.06s·check_sync偏差0.06s",
+        "subtitle": "94cues·verify_burn三点PASS·代理3处restore零残留",
+        "delivery": "成片292s/9.6MB/1920x1080·合规0BLOCK/0WARN·发布包11项"
+      },
+      "rework_count": 2,
+      "author_rejections": 0,
+      "gate_failures": 0,
+      "learning_ids": [
+        "L130",
+        "L131",
+        "L132"
+      ],
+      "no_issues": false,
+      "regression_dims": [],
+      "notes": "本机实跑Node强制GC复现内存泄漏真实数据；返工2处均目检发现（柱高/来源行重叠），自动门禁盲区；P001-P004仍pending_author未自动改规则"
     }
   ]
 }
