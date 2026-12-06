@@ -1304,3 +1304,24 @@
 - **防复发清单命中**：L118/P004 visual_plan 标准 markdown 表格行首行尾 |、封面/CTA 标—（声明13=落实13 PASS）；L123 封面 kicker 加 padding-left:90px 避开水印；L112 量化点用阿拉伯数字（632/5-16/74%/2.5倍/20%/59%/13人/89%/86%，content_depth 12.37/千字 PASS）；L107 mark 不带中文 reason；多音字 7 处代理（载→再×2/为→未×3/差→插×2）restore 零残留；L119 合规预扫无绝对化/焦虑词字面。
 - **本机实跑**：b2b_req_check.py（纯标准库 12 检查点），C端式 0/12 vs B端式 12/12，教学示意非真实数据；口播数字与实跑逐项一致。
 - **提议状态**：P001/P002/P003/P004 仍 pending_author，未自动改技能规则。
+
+### L130 [脚本bug] 本机实跑脚本用 const 声明后重新赋值致 TypeError（fixed）
+- **现象**：期号72 memleak_experiment.js 首次运行报 `TypeError: Assignment to constant variable`——`const node = openModal(i)` 后又写 `node = null`。
+- **根因**：写实验脚本时习惯性想"用完置空"，但 const 不能重新赋值；该行本就多余（局部变量每轮迭代自动失效）。
+- **修复**：删掉 `node = null` 行，注释说明局部变量离开迭代即失效，全局数组仍抓着 = 分离态。重跑 PASS 产出真实数据。
+- **防复发点**：本机实跑脚本里若要把变量置空，声明用 `let`；否则直接不写置空行、注释讲清引用关系。
+- **状态**：fixed（本期重跑 PASS）。
+
+### L131 [排版规则] anim-fill 静态导帧停起点致柱状图最后一柱异常矮（fixed）
+- **现象**：期号72 页7 柱状图 5.99 那根柱子高度远小于 5.61，单调性被破坏；其他柱正常。
+- **根因**：`.anim-fill{transform:scaleY(0);animation:fillBar .9s ... forwards}` 在 Chrome headless 静态导帧（`?page=N`）时动画停在开始帧附近，scaleY≈0，柱子几乎不可见。模板动画类不适合静态帧导出。
+- **修复**：去掉该柱的 anim-fill 类，直接用内联 height:96% 固定高度，重导帧复检 6 柱单调递增（4.08<4.47<4.85<5.23<5.61<5.99）。
+- **防复发点**：静态帧导出管线（export_frames.py）中禁止在承载数据的元素（柱状/数字/进度）上用 .anim-fill/.anim-pop 等从 0 起始的动画类；揭示动效只装饰性元素可用，且必须 `animation-fill-mode:forwards` + 验证终点态。属自动门禁盲区（bg_theme/字幕带/载体在位都不查柱高），导帧后目检兜底。
+- **状态**：fixed（本期重导帧目检 PASS）。
+
+### L132 [排版规则] 来源行并入图例后与x轴标签重叠（fixed）
+- **现象**：期号72 合并 legend 文本进 src-note 后，页7 来源行（bottom:212 → y≈810-845）与柱状图 x 轴标签（基线/第1次…）重叠，两行灰字压在一起。
+- **根因**：`.diagram-stage` 内 legend 用 margin-top:auto 推到 stage 底部（y≈845），src-note bottom:212 也落在 y≈810-845，两者同区。之前 legend 与 src-note 分两行时尚可，合并后一行文字宽度覆盖 x 轴标签。
+- **修复**：来源行 bottom 从 212 改到 178（y≈880-900，字幕带 918 之上留白区），与 x 轴标签拉开 35px；全部 14 帧字幕带门禁仍全净。
+- **防复发点**：src-note/code-src 的 bottom ≤180（距字幕带 918 至少 18px 但不能落进图表标签区 ~845）；凡 diagram-stage 页的图例文字直接并入来源行、不要单独 legend 元素，避免两行叠字。
+- **状态**：fixed（本期重导帧目检 PASS）。
