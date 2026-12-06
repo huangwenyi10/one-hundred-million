@@ -1325,3 +1325,10 @@
 - **修复**：来源行 bottom 从 212 改到 178（y≈880-900，字幕带 918 之上留白区），与 x 轴标签拉开 35px；全部 14 帧字幕带门禁仍全净。
 - **防复发点**：src-note/code-src 的 bottom ≤180（距字幕带 918 至少 18px 但不能落进图表标签区 ~845）；凡 diagram-stage 页的图例文字直接并入来源行、不要单独 legend 元素，避免两行叠字。
 - **状态**：fixed（本期重导帧目检 PASS）。
+
+### L133 [排版规则] diagram-stage 内来源行 bottom 基准错致压住 nodebox（fixed）
+- **现象**：期号73 页4/页9 目检发现来源行「来源：Martin Fowler…」夹在 diagram-grid 的中间两个 nodebox 之间，压住图示内容；自动门禁（bg_theme/subtitle_band/visual_presence/verify_burn）全查不出。
+- **根因**：`.src-note{position:absolute;bottom:178px}` 的定位基准是最近的 positioned 祖先。放在 `.diagram-stage`（position:absolute、上下留边）内时，bottom:178 是距 stage 底部 178px（约 y≈732），落进图示中部；放在 slide 直下时才是距整页底部 178px（y≈880）。同一条 bottom 值在两种容器里语义完全不同。
+- **修复**：make_ppt.py 注入 scoped 规则 `.diagram-stage .src-note{left:40px;bottom:22px!important;font-size:20px!important}`，让 stage 内来源行贴 stage 底部留白；slide 直下的来源行仍用 bottom:178。重导帧 + 重合成 + 重烧 verify PASS，页4/页9 复检来源行在图示底部留白区、不压 nodebox、不入字幕带。
+- **防复发点**：凡来源行/图例写进 `.diagram-stage`，必须给 `.diagram-stage .src-note` 单独的小 bottom（≈20px，贴 stage 底）；写进 slide 直下才用 bottom≈178。属自动门禁盲区——导帧后必须目检来源行落在图示底部留白、不夹在 nodebox 之间。
+- **状态**：fixed（本期重导帧目检 PASS）。
