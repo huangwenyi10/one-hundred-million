@@ -1,6 +1,6 @@
 {
   "schema": "ohl-syllabus-state/1",
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "camps": {
     "架构师训练营": {
       "expertGoal": "",
@@ -66,7 +66,7 @@
     },
     "前端训练营": {
       "expertGoal": "",
-      "lastTopic": "组件库怎么设计才不被滥用",
+      "lastTopic": "内存泄漏怎么复现",
       "covered": [
         "性能与体验",
         "浏览器与网络原理",
