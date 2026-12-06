@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "next_id": 70,
+  "next_id": 72,
   "cards": [
     {
       "id": "SC001",
@@ -1032,6 +1032,36 @@
       "status": "valid",
       "used_in": [
         "B端需求，为什么不能照着C端写"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC070",
+      "claim": "强制GC后堆不回落即疑似内存泄漏，Detached DOM为常见原因",
+      "source": "Chrome DevTools 官方 Fix memory problems",
+      "level": "L1",
+      "version": "",
+      "conditions": "堆快照摘要/比较/容纳三视图；类过滤输入Detached筛选分离节点",
+      "verified_at": "2026-12-06",
+      "review_due": "2027-06-04",
+      "status": "valid",
+      "used_in": [
+        "内存泄漏，怎么复现给你看"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC071",
+      "claim": "标记清除从GC根只收不可达对象，循环引用不再泄漏；WeakMap键为弱引用可回收",
+      "source": "MDN Memory management",
+      "level": "L1",
+      "version": "",
+      "conditions": "现代引擎标记清除；WeakMap/WeakSet键弱引用不可迭代",
+      "verified_at": "2026-12-06",
+      "review_due": "2027-06-04",
+      "status": "valid",
+      "used_in": [
+        "内存泄漏，怎么复现给你看"
       ],
       "review_history": []
     }
