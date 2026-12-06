@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "next_id": 72,
+  "next_id": 74,
   "cards": [
     {
       "id": "SC001",
@@ -1062,6 +1062,36 @@
       "status": "valid",
       "used_in": [
         "内存泄漏，怎么复现给你看"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC072",
+      "claim": "测试金字塔：底层单元测试应远多于高层端到端(GUI)测试；端到端测试脆/贵/慢、易 flaky，应压到最少，只保留高价值路径",
+      "source": "https://martinfowler.com/bliki/TestPyramid.html + https://martinfowler.com/articles/practical-test-pyramid.html",
+      "level": "L1",
+      "version": "Test Pyramid 2012-05-01 / Practical Test Pyramid 2018-02-26",
+      "conditions": "Martin Fowler 一手原文；若高层测试 fast/reliable/cheap 则比例非必须",
+      "verified_at": "2026-12-07",
+      "review_due": "2027-06-05",
+      "status": "valid",
+      "used_in": [
+        "ep73"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC073",
+      "claim": "端到端测试失信复盘：要求通过率≥90%才发版，实际连续几天 5%/4%/54%；建议起始拆分 70%单元/20%集成/10%端到端",
+      "source": "https://testing.googleblog.com/2015/04/just-say-no-to-more-end-to-end-tests.html",
+      "level": "L1",
+      "version": "Google Testing Blog · Mike Wacker · 2015-04",
+      "conditions": "数字为对多个真实经历归纳的 composite sketch，非单一真实线上统计；引用须如实标注",
+      "verified_at": "2026-12-07",
+      "review_due": "2027-06-05",
+      "status": "valid",
+      "used_in": [
+        "ep73"
       ],
       "review_history": []
     }
