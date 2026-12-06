@@ -1166,7 +1166,9 @@
         "aiAngle": "AI 视觉断言与自愈脚本",
         "handsOn": false,
         "risk": "",
-        "status": "unused"
+        "status": "done",
+        "reason": "期号73出片标题《UI 自动化，为什么总在返工》·check_recorded exit0未录制·M档",
+        "updatedAt": "2026-12-07T00:04:13"
       },
       {
         "id": "TST-04",
