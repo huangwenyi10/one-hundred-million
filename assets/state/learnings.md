@@ -1332,3 +1332,24 @@
 - **修复**：make_ppt.py 注入 scoped 规则 `.diagram-stage .src-note{left:40px;bottom:22px!important;font-size:20px!important}`，让 stage 内来源行贴 stage 底部留白；slide 直下的来源行仍用 bottom:178。重导帧 + 重合成 + 重烧 verify PASS，页4/页9 复检来源行在图示底部留白区、不压 nodebox、不入字幕带。
 - **防复发点**：凡来源行/图例写进 `.diagram-stage`，必须给 `.diagram-stage .src-note` 单独的小 bottom（≈20px，贴 stage 底）；写进 slide 直下才用 bottom≈178。属自动门禁盲区——导帧后必须目检来源行落在图示底部留白、不夹在 nodebox 之间。
 - **状态**：fixed（本期重导帧目检 PASS）。
+
+### L134 [排版规则] code-wrap 误嵌 diagram-stage 致代码页只显示 1 行（fixed）
+- **现象**：期号74 代码页（页10）导帧后目检发现 4 行代码只显示第 1 行注释，其余 3 行消失；自动门禁（bg_theme/subtitle_band/visual_presence/verify_burn）全查不出。
+- **根因**：make_ppt.py 把 `.code-wrap` 错误嵌套进 `.diagram-stage` 内。`.code-wrap` 是 `position:absolute; top/bottom` + `display:flex`，`.code-block{flex:1}` 依赖父容器 stretch；嵌进同样 absolute 的 stage 后 flex 高度链断裂，code-block 塌缩到只容 1 行。
+- **修复**：改回模板标准结构 `slide > .code-wrap > .code-main > .code-block`（code-main 有 flex-direction:column、code-block flex:1 撑满）。重导帧单页验证 4 行完整 → 全量重导帧 → 三门禁 PASS → 重合成重烧 verify PASS。
+- **防复发点**：代码页必须走 `.code-wrap > .code-main > .code-block` 标准结构，**禁止**把 `.code-wrap` 塞进 `.diagram-stage`；导帧后目检代码行数与源码一致（自动门禁盲区，与 L124 裸换行折叠同族）。
+- **状态**：fixed（本期重导帧目检 4 行完整 PASS）。
+
+### L135 [排版规则] 流程图箭头标签用裸「→」不满足第37条（fixed）
+- **现象**：期号74 页4/页8/页12 的 diagram-grid/flow 页，link-band 里箭头标签是裸「→」符号而非文字标签（如「定人/定时/然后」）。
+- **根因**：make_ppt.py 写节点时把箭头 label 直接写成「→」，diag() 默认值也是「→」，未遵守第37条「层与节点间必须有带文字标签的箭头标明关系」。
+- **修复**：把这些 label 改为有语义的文字（不如说/归结为/定人/定时/再问/接着/最后），diag() 默认兜底改为「然后」。重导帧目检箭头均带文字标签。
+- **防复发点**：凡 diagram-grid/flow 的 link-band，label 必须是文字（调用/数据/返回/定人/然后等），禁用裸箭头符号；写稿阶段即检查。
+- **状态**：fixed（本期重导帧目检 PASS）。
+
+### L136 [门禁失效] 合规元描述行误报第17次复发（P002/P003 同根因·open）
+- **现象**：期号74 全量合规扫描 BLOCK 2 项，均来自 `发布/抖音发布设置.md` 的后台设置说明文字——「封面无训练营名/期号/绝对化焦虑词/作者名」含「绝对化」字面、「发布后按第19条归档网盘」含「网盘」字面被正则命中。
+- **根因**：douyin_compliance_check.py 按字面扫描所有传入文件，不区分「发布话术」与「后台设置说明文档」；后台文档为说明规范而逐字列举红线词，触发误报。此为第17次复发（L034→L053→L056→L070→L078→L090→L093→L106→L116→L120…）。
+- **修复**：本期改写为中性表述（「封面已按画面规范自检，无任何违规标识与招募类字样」「发布后按内部归档流程留存交付物」），合规 recheck exit0。
+- **防复发点**：脚本应支持 `--mode publish` 白名单，对 `抖音发布设置.md`/`标题标签.md` 等后台文档跳过对「说明性列举红线词」的扫描（或只扫话术字段），避免每期人工改写。P002/P003 已蒸馏提议待固化。
+- **状态**：open（本期改写放行；脚本白名单口径待固化 P002/P003）。
