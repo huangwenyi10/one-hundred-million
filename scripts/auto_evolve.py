@@ -220,12 +220,20 @@ def cmd_finalize(args):
         if f not in rels:
             rels.append(f)
     if not rels:
-        log("finalize：无技能改动，无需提交（全自动流程已闭环）")
+        print("[PASS] finalize：无技能改动，无需提交（全自动流程已闭环）")
         write_receipt(workspace, {"finalized_at": datetime.now().isoformat(timespec="seconds"),
                                   "episode": args.episode or "", "changed": [], "push": "noop"})
         return 0
 
-    # 1) 静态回归
+    # 1) 失败重试成功时清空待推送清单，并把这个台账文件也纳入本次提交（避免残留）
+    if pending.get("files"):
+        save_json(PENDING_PATH, {"schema_version": 1, "files": [], "reason": "", "created_at": None})
+        rel_pending = os.path.relpath(PENDING_PATH, SKILL_ROOT)
+        if rel_pending not in rels:
+            rels.append(rel_pending)
+        print("[LOG] 失败重试：已清空待推送清单")
+
+    # 2) 静态回归
     failures = []
     for rel in rels:
         ok, msg = static_check(rel)
@@ -239,26 +247,24 @@ def cmd_finalize(args):
                                   "episode": args.episode or "", "result": "rollback",
                                   "reason": reason, "rolled_back": rolled})
         return 1
-    log("静态回归通过：%d 个改动文件（.py 可编译 / .json 可解析 / 非空）" % len(rels))
 
-    # 2) 本地提交先行（第 41 条②）
-    add = git(["add", "-A", "--"] + [r for r in rels if not r.startswith("..")])
-    if add.returncode != 0:
-        log("[FAIL] git add 失败：%s" % add.stderr.strip()[:200])
-        return 1
     message = args.message or ("auto(evolve): %s 全自动进化固化（%d files）" %
                                (args.episode or "no-episode", len(rels)))
-    committed = git(["commit", "-m", message])
-    if committed.returncode != 0:
-        # 无改动可提交（例如仅台账未变）不算失败
-        if "nothing to commit" not in (committed.stdout + committed.stderr):
-            log("[FAIL] git commit 失败：%s" % (committed.stdout + committed.stderr).strip()[:200])
-            return 1
-        log("git commit：无新增改动（内容已与 HEAD 一致）")
-    else:
-        log("本地已提交：%s" % message)
+    # 3) 所有技能内留痕必须在 commit 之前写完 —— 否则会出现「只改没推」的残留
+    log("静态回归通过：%d 个改动文件；提交并推送：%s（全自动，无需作者确认）" % (len(rels), message))
 
-    # 3) 推送（第 41 条③）
+    # 4) 本地提交先行（第 41 条②）
+    add = git(["add", "-A", "--"] + [r for r in rels if not r.startswith("..")])
+    if add.returncode != 0:
+        print("[FAIL] git add 失败：%s" % add.stderr.strip()[:200], file=sys.stderr)
+        return 1
+    committed = git(["commit", "-m", message])
+    if committed.returncode != 0 and "nothing to commit" not in (committed.stdout + committed.stderr):
+        print("[FAIL] git commit 失败：%s" % (committed.stdout + committed.stderr).strip()[:200],
+              file=sys.stderr)
+        return 1
+
+    # 5) 推送（第 41 条③）—— 成功路径不再写技能内任何文件，保证仓库干净
     ok, detail = push_files(rels, message)
     if not ok:
         save_json(PENDING_PATH, {"schema_version": 1, "files": rels,
@@ -269,17 +275,15 @@ def cmd_finalize(args):
                                   "episode": args.episode or "", "result": "push_failed", "reason": detail})
         return 1
 
-    # 4) 同步 origin/main（第 41 条⑤）
+    # 6) 同步 origin/main（第 41 条⑤）；结果只写工作区凭证 + stdout
     upd = git(["update-ref", "refs/remotes/origin/main", "HEAD"])
-    if upd.returncode != 0:
-        log("[WARN] update-ref 失败：%s" % upd.stderr.strip()[:200])
-    if pending.get("files"):
-        save_json(PENDING_PATH, {"schema_version": 1, "files": [], "reason": "", "created_at": None})
-        log("已清空待推送清单（历史失败重试成功）")
-    log("推送完成：%s｜本地 commit 已同步 origin/main" % detail)
+    warn = upd.stderr.strip()[:200] if upd.returncode != 0 else ""
     write_receipt(workspace, {"finalized_at": datetime.now().isoformat(timespec="seconds"),
                               "episode": args.episode or "", "changed": rels,
-                              "push": detail, "result": "ok"})
+                              "push": detail, "result": "ok", "update_ref_warn": warn})
+    print("[LOG] 推送完成：%s｜本地 commit 已同步 origin/main" % detail)
+    if warn:
+        print("[WARN] update-ref 失败：%s" % warn, file=sys.stderr)
     print("\n[PASS] 全自动进化收尾完成：回归 → commit → 推送 GitHub，无需作者确认。")
     return 0
 
