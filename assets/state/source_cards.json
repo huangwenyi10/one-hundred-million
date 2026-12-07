@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "next_id": 74,
+  "next_id": 76,
   "cards": [
     {
       "id": "SC001",
@@ -1092,6 +1092,36 @@
       "status": "valid",
       "used_in": [
         "ep73"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC074",
+      "claim": "坏消息向上汇报四步框架：讲清问题→逐个相关方说影响→给方案+备选→明确谁在何时做什么",
+      "source": "HBR How to Deliver Bad News to Your Boss (Fenning 2022-06-27) + HBR ManageMentor Managing Upward 2011-02-14",
+      "level": "L1",
+      "version": "",
+      "conditions": "两份独立框架内核一致；教学示意",
+      "verified_at": "2026-12-08",
+      "review_due": "2027-06-06",
+      "status": "valid",
+      "used_in": [
+        "坏消息怎么向上汇报"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC075",
+      "claim": "四要素打分自检器：情绪式2/8缺方案行动 vs 结构式8/8差6分",
+      "source": "本机实跑 bad_news_experiment.py · Python3 · 2026-12-08",
+      "level": "L1",
+      "version": "",
+      "conditions": "权重教学示意参数非真实调研",
+      "verified_at": "2026-12-08",
+      "review_due": "2027-06-06",
+      "status": "valid",
+      "used_in": [
+        "坏消息怎么向上汇报"
       ],
       "review_history": []
     }
