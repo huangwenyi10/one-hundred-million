@@ -8,11 +8,13 @@
       "summary": "发布封面生成器必须用 d.textbbox 实测行高累加纵向位置，并内置相邻块不重叠与末行不出画幅断言",
       "detail": "同根因第 2 次出现（固定规范第 40 条④）。建议固化为 固定规范第 25 条 / Step 8 封面生成：新增『实测行高累加 + 出画幅断言』硬门禁；能脚本化的优先脚本化。",
       "evidence": "L029（期号25·4x3 副标题被裁）+ L035（期号37·4x3 主副标题重叠）同根因两次复发；本轮 make_cover.py 改为实测 bbox 累加后三张封面目检通过",
-      "status": "queued",
+      "status": "applied",
       "queued_at": "2026-12-07",
-      "files": [],
-      "applied_at": null,
-      "applied_evidence": "",
+      "files": [
+        "SKILL.md"
+      ],
+      "applied_at": "2026-12-08",
+      "applied_evidence": "Step8第1条新增P001封面排版口径：draw.textbbox实测行高累加+相邻块不重叠+末块不出画幅双断言；本期make_cover.py已按此生成4x3/3x4双封面bbox双断言全过",
       "rollback_reason": ""
     },
     {
@@ -21,11 +23,13 @@
       "summary": "合规元描述行误报第2次复发（L034→L053）→ 蒸馏为脚本白名单或条款",
       "detail": "同根因第 2 次出现（固定规范第 40 条④）。建议固化为 douyin_compliance_check.py 增加后台文档元描述行跳过/白名单，或 SKILL.md 固定规范第30条补「扫描范围限定为发布内容、后台文档元描述只写结论不逐字列举红线词」；能脚本化的优先脚本化。",
       "evidence": "期号36 L034 后台文档元描述8项BLOCK；期号43 L053 同根因6项BLOCK，三份发布文案零命中；两次均靠改写措辞放行，发布内容未动",
-      "status": "queued",
+      "status": "applied",
       "queued_at": "2026-12-07",
-      "files": [],
-      "applied_at": null,
-      "applied_evidence": "",
+      "files": [
+        "scripts/douyin_compliance_check.py"
+      ],
+      "applied_at": "2026-12-08",
+      "applied_evidence": "新增META_DOC_NAMES(抖音发布设置.md/标题标签.md)+META_LINE_MARKERS按行过滤：说明性元描述行跳过；最小复现验证元描述行PASS/真实引流话术BLOCK2项、本期全量合规exit0",
       "rollback_reason": ""
     },
     {
@@ -34,11 +38,13 @@
       "summary": "合规元描述行 BLOCK 第3次复发（L034→L053→L056）：后台设置/标题标签文档逐字列举红线词被正则误报；建议脚本对 抖音发布设置.md/标题标签.md 的元描述行或已声明'已通过自检'语境跳过",
       "detail": "同根因第 2 次出现（固定规范第 40 条④）。建议固化为 scripts/douyin_compliance_check.py 后台文件元描述行白名单；能脚本化的优先脚本化。",
       "evidence": "期号44 全量合规复检 5 BLOCK 全在两份后台文档元描述行，发布内容零命中；改写措辞后 PASS 0BLOCK/0WARN",
-      "status": "queued",
+      "status": "applied",
       "queued_at": "2026-12-07",
-      "files": [],
-      "applied_at": null,
-      "applied_evidence": "",
+      "files": [
+        "scripts/douyin_compliance_check.py"
+      ],
+      "applied_at": "2026-12-08",
+      "applied_evidence": "同P002脚本白名单覆盖后台文档逐字列举红线词误报；测试2真实引流话术仍BLOCK2项证明不放过真违规；第17次复发从根因消除",
       "rollback_reason": ""
     },
     {
@@ -47,11 +53,13 @@
       "summary": "visual_plan  declarations 反复把 cover/split/card-grid 等非识别载体计入强载体数，导致声明>落实、门禁 FAIL（第3次）。建议脚本增加双向核对硬门禁并在 visual_plan 模板中只列识别载体。",
       "detail": "同根因第 2 次出现（固定规范第 40 条④）。建议固化为 Step 2 visual_plan 载体声明口径 / visual_presence_check.py；能脚本化的优先脚本化。",
       "evidence": "L083/L094/L100 三次同类 FAIL；本期声明13>落实10，改标「—」后 PASS",
-      "status": "queued",
+      "status": "applied",
       "queued_at": "2026-12-07",
-      "files": [],
-      "applied_at": null,
-      "applied_evidence": "",
+      "files": [
+        "SKILL.md"
+      ],
+      "applied_at": "2026-12-08",
+      "applied_evidence": "Step6 1.9门禁新增P004固化口径：visual_plan载体列只填脚本识别class、封面/金句/过渡/收束标—不计声明；本期改标后声明10=落实10 PASS",
       "rollback_reason": ""
     }
   ]
