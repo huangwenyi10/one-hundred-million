@@ -2,15 +2,21 @@
 # -*- coding: utf-8 -*-
 """
 evolution.py — one-hundred-million 技能「双环自我进化」确定性门禁
-（固定规范第 43 条配套 · 完整规范见 references/self-evolution.md）
+（固定规范第 43 / 44 条配套 · 完整规范见 references/self-evolution.md）
+
+运行模式：AUTO（第 44 条，2026-12-07 作者决策「全自动进化，不用确认」）
+  * 提议生成即 auto_approved，不再有 pending_author 等待作者拍板。
+  * 本脚本负责机器可判定的部分：台账、状态机、固化队列、回归登记、留痕。
+  * 语义固化（把提议写成 SKILL.md 条款 / 改脚本常量）由每轮执行本技能的 AI 自动完成，
+    不需作者确认；固化结果用 `auto applied` 登记，由 auto_evolve.py 自动回归 + 回滚 + 推送。
+  * 保留 approve / reject 仅为兼容历史台账，全自动流程不再调用它们。
 
 职责边界（重要）：
   * 本脚本只负责「可确定的事实」：台账读写、到期计算、统计、状态机、收尾校验。
-  * 本脚本 **绝不** 自动修改 SKILL.md / scripts / references / templates 里的任何规则或常量。
-    所有「阈值提档 / 蒸馏成条款 / 改脚本」一律先生成 pending_author 提议，
-    经作者明确确认（approve）后才由 AI 执行固化。
+  * 本脚本不直接改写自然语言规则（语义判断不交给正则），但也不再阻塞等待人工批准。
   * 本脚本 **不臆造任何结论**：评分、证据、复发判定、根因归类全部由调用方显式传入；
     没有数据就明确输出「暂无数据」，不生成占位数字。
+  * git 提交 / 推送 / 回滚由 scripts/auto_evolve.py 负责（本脚本不执行外部命令、不联网）。
 
 两个数据层：
   * 技能内 assets/state/ —— 跨客户端共享的长期事实（评分库 / 事实卡片库 / 提议状态机 / 留痕）
@@ -50,6 +56,12 @@ REGRESSION_DELTA = 1.5        # 比近 10 期均值低 ≥1.5 分判退步
 RAISE_MIN_SCORE = 9.0         # 连续 3 期该维 ≥9 且零返工 → 生成提档提议
 RAISE_STREAK = 3
 TREND_WINDOW = 10
+
+# --- 固定规范第 44 条：全自动进化（2026-12-07 起）---
+AUTO_MODE = "auto"                    # 不再有人工确认模式；保留常量供审计/回退
+STATUS_AUTO_APPROVED = "auto_approved"
+AUTO_TASK_FILE = "auto_tasks.json"    # 待自动固化队列，auto_evolve.py 消费
+OPEN_PROPOSAL_STATUSES = ("pending_author", "auto_approved")  # 兼容历史台账
 
 LID_RE = re.compile(r"^###\s+(L\d{3})\s+\[([^\]]+)\]\s*(.*)$", re.M)
 STATUS_RE = re.compile(r"^\s*-\s*\*\*状态\*\*\s*[：:]\s*(.+)$", re.M)
@@ -176,11 +188,13 @@ def new_id(store, prefix):
 
 
 def add_proposal(assets_dir, ptype, summary, detail, evidence, episode, day):
+    """生成提议 = 自动批准 + 入固化队列（第 44 条全自动，无 pending_author 等待）。"""
     store = load_proposals(assets_dir)
-    # 去重：同类型 + 同摘要 且仍 pending_author / approved 的不重复生成
+    # 去重：同类型 + 同摘要 且仍在处理中/已生效的不重复生成
+    alive = OPEN_PROPOSAL_STATUSES + ("approved", "applied")
     for p in store["proposals"]:
         if (p.get("type") == ptype and p.get("summary") == summary
-                and p.get("status") in ("pending_author", "approved")):
+                and p.get("status") in alive):
             return p["id"], False
     pid = new_id(store, "P")
     store["proposals"].append({
@@ -191,14 +205,87 @@ def add_proposal(assets_dir, ptype, summary, detail, evidence, episode, day):
         "summary": summary,
         "detail": detail,
         "evidence": evidence or "",
-        "status": "pending_author",
+        "status": STATUS_AUTO_APPROVED,
+        "auto_approved_at": day,
         "approved_at": None,
         "approved_note": None,
         "verification": {"result": None, "evidence": None, "at": None},
     })
     atomic_write_json(os.path.join(assets_dir, "evolution_proposals.json"), store)
-    append_log(assets_dir, "生成提议 %s [%s] %s（待作者确认，未改动任何规则）" % (pid, ptype, summary))
+    enqueue_task(assets_dir, pid, ptype, summary, detail, evidence, day)
+    append_log(assets_dir, "生成提议 %s [%s] %s（自动批准已入固化队列，无需作者确认）" %
+               (pid, ptype, summary))
     return pid, True
+
+
+# ---------------------------------------------------------------------------
+# 第 44 条：自动固化队列（auto_evolve.py 消费）
+# ---------------------------------------------------------------------------
+
+def load_tasks(assets_dir):
+    return load_json(os.path.join(assets_dir, AUTO_TASK_FILE),
+                     {"schema_version": 1, "mode": AUTO_MODE, "tasks": []}, "自动固化队列")
+
+
+def save_tasks(assets_dir, store):
+    atomic_write_json(os.path.join(assets_dir, AUTO_TASK_FILE), store)
+
+
+def enqueue_task(assets_dir, pid, ptype, summary, detail, evidence, day):
+    """提议生成即入队，等待本轮 AI 自动固化。幂等：已存在则不重复入队。"""
+    store = load_tasks(assets_dir)
+    if any(t["id"] == pid for t in store["tasks"]):
+        return False
+    store["tasks"].append({
+        "id": pid,
+        "type": ptype,
+        "summary": summary,
+        "detail": detail,
+        "evidence": evidence,
+        "status": "queued",
+        "queued_at": day,
+        "files": [],
+        "applied_at": None,
+        "applied_evidence": "",
+        "rollback_reason": "",
+    })
+    save_tasks(assets_dir, store)
+    return True
+
+
+def find_task(assets_dir, pid):
+    store = load_tasks(assets_dir)
+    for t in store["tasks"]:
+        if t["id"].upper() == pid.upper():
+            return store, t
+    return store, None
+
+
+def count_queued(assets_dir):
+    return sum(1 for t in load_tasks(assets_dir)["tasks"] if t.get("status") == "queued")
+
+
+def set_proposal(assets_dir, pid, status):
+    """同步提议台账状态（队列是执行真相源，提议台账供审计）。"""
+    store = load_proposals(assets_dir)
+    for p in store["proposals"]:
+        if p["id"].upper() == pid.upper():
+            p["status"] = status
+            atomic_write_json(os.path.join(assets_dir, "evolution_proposals.json"), store)
+            return True
+    return False
+
+
+def enqueue_legacy(assets_dir, day):
+    """把历史 pending_author / 已自动批准但缺队列项的提议补齐入队（幂等）。"""
+    props = load_proposals(assets_dir)["proposals"]
+    n = 0
+    for p in props:
+        if p.get("status") in OPEN_PROPOSAL_STATUSES:
+            if enqueue_task(assets_dir, p["id"], p.get("type", ""), p.get("summary", ""),
+                            p.get("detail", ""), p.get("evidence", ""), day):
+                n += 1
+    return n
 
 
 # ---------------------------------------------------------------------------
@@ -247,6 +334,18 @@ def cmd_brief(args):
     # 1) 资料卡片到期（确定性：只改 status，不改任何规则）
     expired = expire_cards(a, day, write=True, quiet=True)
 
+    # 1-b) 上轮显式 defer 的任务本轮重新入队（第 44 条：延后不是豁免）
+    tstore = load_tasks(a)
+    revived = 0
+    for t in tstore["tasks"]:
+        if t.get("status") == "deferred":
+            t["status"] = "queued"
+            t["requeued_at"] = day
+            revived += 1
+    if revived:
+        save_tasks(a, tstore)
+        append_log(a, "上轮 %d 条延后固化任务本轮重新入队（延后不豁免）" % revived)
+
     learnings = read_learnings(a)
     open_items = [(lid, cat, st) for lid, cat, _t, st in learnings if "open" in st.lower()]
     unverified = [(lid, cat, st) for lid, cat, _t, st in learnings
@@ -258,9 +357,11 @@ def cmd_brief(args):
                    or (c.get("status") == "valid" and (c.get("review_due") or "9999") <= day)]
 
     props = load_proposals(a)["proposals"]
-    pending = [p for p in props if p.get("status") == "pending_author"]
+    pending = [p for p in props if p.get("status") in OPEN_PROPOSAL_STATUSES]
+    tasks = load_tasks(a)["tasks"]
+    queued = [t for t in tasks if t.get("status") == "queued"]
     pending_verify = [p for p in props
-                      if p.get("status") == "approved"
+                      if p.get("status") == "applied"
                       and not (p.get("verification") or {}).get("result")]
 
     scores = load_scores(a)["entries"]
@@ -309,15 +410,16 @@ def cmd_brief(args):
     if retired:
         print("  retired 结论一律不得复用；`source find` 命中时会明确标注停用原因。")
 
-    print("\n[待作者拍板] 提议：%d" % len(pending))
-    for p in pending:
-        print("  - %s [%s] %s" % (p["id"], p["type"], p["summary"]))
-    print("[待验证] 已批准但尚未验证是否生效：%d" % len(pending_verify))
+    print("\n[自动固化队列·无需作者确认] 待固化：%d｜自动批准提议 %d" % (len(queued), len(pending)))
+    for t in queued:
+        print("  - %s [%s] %s" % (t["id"], t["type"], t["summary"][:80]))
+    print("[待验证] 已固化但尚未验证是否生效：%d" % len(pending_verify))
     for p in pending_verify:
         print("  - %s [%s] %s" % (p["id"], p["type"], p["summary"]))
 
     print("\n本轮动作：①逐条核对 A 环 ②对 B 环弱项定改进动作 ③涉及 stale 卡片的主题先回源复核")
     print("          ④Step 1 取材先跑 `source find --keyword <关键词>` 复用已核实事实")
+    print("          ⑤【全自动】Step 8 收尾前清空固化队列：AI 自动固化 → `auto applied` / `auto defer`")
     print("=" * 62)
 
     save_state(args.workspace, {
@@ -328,7 +430,7 @@ def cmd_brief(args):
         "checklist": {
             "open_learnings": [x[0] for x in open_items],
             "stale_cards": [c["id"] for c in stale_cards],
-            "pending_proposals": [p["id"] for p in pending],
+            "auto_queue": [t["id"] for t in queued],
             "pending_verify": [p["id"] for p in pending_verify],
             "weak_dimensions": weak,
         },
@@ -446,7 +548,8 @@ def cmd_score(args):
             "确认前脚本与 SKILL.md 一律不动。",
             "最近 %d 期评分｜%s" % (RAISE_STREAK, "；".join(evidence_lines)),
             args.episode, day)
-        print("  [提议] %s %s %s" % (pid, "(新建)" if created else "(已存在，跳过)", summary))
+        print("  [自动批准·已入固化队列] %s %s %s" %
+              (pid, "(新建)" if created else "(已存在，跳过)", summary))
 
     st = load_state(args.workspace)
     if not st.get("brief_at"):
@@ -510,16 +613,23 @@ def cmd_check(args):
         results.append(("PASS", "问题登记", "本轮显式声明无新增问题"))
 
     props = load_proposals(a)["proposals"]
-    pending = [p for p in props if p.get("status") == "pending_author"]
+    tasks = load_tasks(a)["tasks"]
+    queued = [t for t in tasks if t.get("status") == "queued"]
     pending_verify = [p for p in props
-                      if p.get("status") == "approved" and not (p.get("verification") or {}).get("result")]
-    results.append(("INFO", "待作者拍板", "%d 条提议待确认（不阻塞收尾）：%s" %
-                    (len(pending), ", ".join(p["id"] for p in pending) or "无")))
-    results.append(("INFO", "待验证", "%d 条已批准提议待下轮验证（不阻塞收尾）：%s" %
+                      if p.get("status") == "applied"
+                      and not (p.get("verification") or {}).get("result")]
+    # 第 44 条：全自动进化的强制力 —— 队列未清空禁止收尾，防止「自动提议却没人执行」
+    if queued:
+        results.append(("FAIL", "自动固化", "仍有 %d 条待固化：%s → 本轮须由 AI 自动固化后 `auto applied`，"
+                        "或显式 `auto defer --reason` 留痕" %
+                        (len(queued), ", ".join(t["id"] for t in queued))))
+    else:
+        results.append(("PASS", "自动固化", "固化队列已清空（无需作者确认）"))
+    results.append(("INFO", "待验证", "%d 条已固化提议待下轮验证（不阻塞收尾）：%s" %
                     (len(pending_verify), ", ".join(p["id"] for p in pending_verify) or "无")))
 
     print("=" * 62)
-    print("自我进化收尾门禁 · %s · episode=%s" % (day, st.get("episode") or "(未指定)"))
+    print("自我进化收尾门禁（全自动） · %s · episode=%s" % (day, st.get("episode") or "(未指定)"))
     print("=" * 62)
     for level, name, msg in results:
         print("  [%-4s] %-8s %s" % (level, name, msg))
@@ -527,7 +637,7 @@ def cmd_check(args):
     if fails:
         print("\n[BLOCK] %d 项未通过 → 本轮收尾未完成，禁止结束；修好后重跑 check。" % len(fails))
         return 1
-    print("\n[PASS] 收尾门禁通过。提醒：所有提档/蒸馏提议仍需作者确认后才可写入技能规则。")
+    print("\n[PASS] 收尾门禁通过。改动须由 auto_evolve.py 自动回归 + commit + 推送 GitHub。")
     return 0
 
 
@@ -709,7 +819,7 @@ def cmd_distill(args):
         (args.clause or "SKILL.md 条款 / 脚本硬门禁"),
         args.evidence or "登记编号：%s" % ",".join(lids), args.episode, day)
     print("%s %s [%s] %s" % (pid, "(新建)" if created else "(已存在，跳过)", "distill", summary))
-    print("  状态：pending_author —— 脚本未改动任何规则；作者 approve 后才由 AI 执行固化。")
+    print("  状态：auto_approved —— 已入自动固化队列，本轮 Step 8 由 AI 自动固化并 `auto applied`，无需作者确认。")
     return 0
 
 
@@ -745,23 +855,24 @@ def set_proposal_status(args, target, note_key):
     if not hit:
         print("[FAIL] 找不到提议 %s" % args.id, file=sys.stderr)
         return 1
-    if hit["status"] == "pending_author" and target == "approved":
+    # 兼容：全自动流程不调用 approve/reject，保留为历史台账与应急否决入口
+    if hit["status"] in OPEN_PROPOSAL_STATUSES and target == "approved":
         hit["status"] = "approved"
         hit["approved_at"] = today(args)
         hit["approved_note"] = getattr(args, note_key, "") or ""
         atomic_write_json(os.path.join(a, "evolution_proposals.json"), store)
-        append_log(a, "作者确认 %s：%s（此后才允许 AI 把规则写入技能，且须下轮验证）" %
+        append_log(a, "兼容手动确认 %s：%s（全自动流程不经过此命令）" %
                    (hit["id"], hit["approved_note"] or "同意"))
-        print("%s → approved。作者已确认；AI 现在才可执行固化，并在下轮 `verify` 验证是否生效。" % hit["id"])
+        print("%s → approved（兼容命令；正常流程为自动批准）。" % hit["id"])
         return 0
-    if hit["status"] == "pending_author" and target == "rejected":
+    if hit["status"] in OPEN_PROPOSAL_STATUSES and target == "rejected":
         hit["status"] = "rejected"
         hit["approved_note"] = getattr(args, note_key, "") or ""
         atomic_write_json(os.path.join(a, "evolution_proposals.json"), store)
-        append_log(a, "作者否决 %s：%s（不改动任何规则）" % (hit["id"], hit["approved_note"] or "不同意"))
+        append_log(a, "应急否决 %s：%s（不改动任何规则）" % (hit["id"], hit["approved_note"] or "不同意"))
         print("%s → rejected。技能规则保持原样。" % hit["id"])
         return 0
-    print("[FAIL] %s 当前状态 %s，不能转为 %s（只允许 pending_author → approved/rejected）" %
+    print("[FAIL] %s 当前状态 %s，不能转为 %s（只允许待处理 → approved/rejected）" %
           (hit["id"], hit["status"], target), file=sys.stderr)
     return 1
 
@@ -777,8 +888,9 @@ def cmd_verify(args):
     if not hit:
         print("[FAIL] 找不到提议 %s" % args.id, file=sys.stderr)
         return 1
-    if hit["status"] != "approved":
-        print("[FAIL] 只有 approved 的提议才能验证；%s 当前 %s" % (hit["id"], hit["status"]), file=sys.stderr)
+    if hit["status"] not in ("approved", "applied", STATUS_AUTO_APPROVED):
+        print("[FAIL] 只有已批准/已固化的提议才能验证；%s 当前 %s" %
+              (hit["id"], hit["status"]), file=sys.stderr)
         return 1
     if not args.evidence:
         print("[FAIL] --evidence 必填（验证结论必须带证据，禁止凭感觉）", file=sys.stderr)
@@ -799,6 +911,121 @@ def cmd_verify(args):
     else:
         print("  [存疑] no-data：下轮 brief 会继续列为待验证项。")
     return 0
+
+
+def cmd_auto(args):
+    """固定规范第 44 条：全自动进化队列（无需作者确认）。"""
+    a = args.assets_dir
+    day = today(args)
+    sub = args.action
+    pid = (args.id or getattr(args, "id_pos", "") or "").strip()
+
+    if sub == "settle":
+        # 一次性迁移：历史 pending_author → auto_approved，并补齐固化队列（幂等）
+        store = load_proposals(a)
+        n = 0
+        for p in store["proposals"]:
+            if p.get("status") == "pending_author":
+                p["status"] = STATUS_AUTO_APPROVED
+                p["auto_approved_at"] = day
+                p["migrated_from"] = "pending_author"
+                n += 1
+        if n:
+            atomic_write_json(os.path.join(a, "evolution_proposals.json"), store)
+        queued = enqueue_legacy(a, day)
+        append_log(a, "自动进化启用：迁移 %d 条历史待确认提议 → auto_approved，补入固化队列 %d 条（无需作者拍板）" %
+                   (n, queued))
+        print("已迁移 %d 条历史提议，补入队列 %d 条；当前待固化 %d 条。" % (n, queued, count_queued(a)))
+        return 0
+
+    if sub == "queue":
+        rows = [t for t in load_tasks(a)["tasks"] if t.get("status") == "queued"]
+        if args.json:
+            print(json.dumps(rows, ensure_ascii=False, indent=2))
+            return 0
+        if not rows:
+            print("固化队列为空（全自动：无需作者确认）。")
+            return 3
+        print("自动固化队列 · %d 条待处理（无需作者确认）" % len(rows))
+        for t in rows:
+            print("  %s [%s] %s" % (t["id"], t["type"], t["summary"]))
+            print("     建议：%s" % t["detail"][:160])
+            print("     证据：%s" % (t["evidence"] or "-")[:160])
+        return 0
+
+    if sub in ("applied", "defer", "rollback"):
+        if not pid:
+            print("[FAIL] %s 需要任务 ID（位置参数或 --id）" % sub, file=sys.stderr)
+            return 1
+        store, t = find_task(a, pid)
+        if not t:
+            print("[FAIL] 队列中找不到任务 %s" % pid, file=sys.stderr)
+            return 1
+        if t.get("status") != "queued" and sub != "rollback":
+            print("[FAIL] %s 当前状态 %s，不能重复登记 %s" % (t["id"], t["status"], sub), file=sys.stderr)
+            return 1
+        files = [x.strip() for x in (args.files or "").split(",") if x.strip()]
+        evidence = (args.evidence or "").strip()
+
+        if sub == "applied":
+            if not files or not evidence:
+                print("[FAIL] applied 必须给 --files 与 --evidence（禁止凭感觉宣称已固化）", file=sys.stderr)
+                return 1
+            bad = [f for f in files if not os.path.isfile(os.path.join(SKILL_ROOT, f))]
+            if bad:
+                print("[FAIL] 以下文件在技能仓库中不存在：%s" % ", ".join(bad), file=sys.stderr)
+                return 1
+            # 轻量回归：改动过的 .py 源码必须可编译（内置 compile，只编译不执行、不产生 pyc）
+            for f in files:
+                if f.endswith(".py"):
+                    path = os.path.join(SKILL_ROOT, f)
+                    try:
+                        with open(path, "r", encoding="utf-8") as fh:
+                            compile(fh.read(), path, "exec")
+                    except (SyntaxError, OSError, UnicodeDecodeError) as e:
+                        print("[FAIL] 回归不通过（语法检查）：%s → %s" % (f, e), file=sys.stderr)
+                        return 1
+            t["status"] = "applied"
+            t["files"] = files
+            t["applied_at"] = day
+            t["applied_evidence"] = evidence
+            set_proposal(a, t["id"], "applied")
+            append_log(a, "自动固化 %s 完成：%s｜证据 %s（无需作者确认，待 auto_evolve.py 推送）" %
+                       (t["id"], ",".join(files), evidence[:120]))
+            print("%s → applied。已登记 %d 个文件，语法回归通过；等待 auto_evolve.py 自动推送。" %
+                  (t["id"], len(files)))
+        elif sub == "defer":
+            if not args.reason:
+                print("[FAIL] defer 必须给 --reason（延后须留痕，不静默）", file=sys.stderr)
+                return 1
+            t["status"] = "deferred"
+            t["rollback_reason"] = args.reason
+            append_log(a, "自动固化 %s 显式延后：%s（不静默，下轮 brief 重新入队）" % (t["id"], args.reason))
+            print("%s → deferred。原因已留痕，本轮 check 不阻塞，下轮重新入队。" % t["id"])
+        else:  # rollback
+            if not args.reason:
+                print("[FAIL] rollback 必须给 --reason", file=sys.stderr)
+                return 1
+            t["status"] = "rolled_back"
+            t["rollback_reason"] = args.reason
+            set_proposal(a, t["id"], "failed")
+            append_log(a, "自动固化 %s 回滚：%s（规则恢复原样）" % (t["id"], args.reason))
+            print("%s → rolled_back。规则恢复原样，原因已留痕。" % t["id"])
+        save_tasks(a, store)
+        return 0
+
+    if sub == "status":
+        tasks = load_tasks(a)["tasks"]
+        counts = {}
+        for t in tasks:
+            counts[t["status"]] = counts.get(t["status"], 0) + 1
+        print("全自动进化模式（第 44 条）· mode=%s" % AUTO_MODE)
+        print("  队列任务 %d 条：%s" % (len(tasks), counts or "无"))
+        print("  待固化 %d 条 → check 会 BLOCK，须本轮自动固化或显式 defer" % counts.get("queued", 0))
+        return 0
+
+    print("[FAIL] 未知 auto 子命令：%s" % sub, file=sys.stderr)
+    return 1
 
 
 def cmd_status(args):
@@ -824,10 +1051,17 @@ def cmd_status(args):
           (len(c), sum(1 for x in c if x["status"] == "valid"),
            sum(1 for x in c if x["status"] == "stale"),
            sum(1 for x in c if x["status"] == "retired")))
-    print("  提议             : %d 条（待拍板 %d / 待验证 %d / 已否决 %d）" %
-          (len(p), sum(1 for x in p if x["status"] == "pending_author"),
-           sum(1 for x in p if x["status"] == "approved" and not (x.get("verification") or {}).get("result")),
+    print("  提议             : %d 条（自动批准 %d / 历史待确认 %d / 已固化 %d / 已否决 %d）" %
+          (len(p), sum(1 for x in p if x["status"] == STATUS_AUTO_APPROVED),
+           sum(1 for x in p if x["status"] == "pending_author"),
+           sum(1 for x in p if x["status"] == "applied"),
            sum(1 for x in p if x["status"] == "rejected")))
+    tasks = load_tasks(a)["tasks"]
+    print("  自动固化队列     : %d 条（待固化 %d / 已固化 %d / 延后 %d / 回滚 %d）· mode=%s" %
+          (len(tasks), count_queued(a),
+           sum(1 for t in tasks if t["status"] == "applied"),
+           sum(1 for t in tasks if t["status"] == "deferred"),
+           sum(1 for t in tasks if t["status"] == "rolled_back"), AUTO_MODE))
     return 0
 
 
@@ -857,7 +1091,7 @@ def add_common(parser, suppress=False):
 
 def build_parser():
     p = argparse.ArgumentParser(
-        description="one-hundred-million 双环自我进化门禁（固定规范第 43 条）")
+        description="one-hundred-million 双环自我进化门禁（固定规范第 43 / 44 条 · 全自动进化模式）")
     add_common(p)
     sub = p.add_subparsers(dest="cmd", required=True)
 
@@ -908,7 +1142,7 @@ def build_parser():
     src.add_argument("--reason")
     src.set_defaults(func=cmd_source)
 
-    d = make("distill", "同根因复发 → 生成蒸馏提议（不自动改规则）")
+    d = make("distill", "同根因复发 → 自动生成蒸馏提议并自动批准入队")
     d.add_argument("--lids", required=True)
     d.add_argument("--clause", help="建议固化到哪个条款/脚本")
     d.add_argument("--summary")
@@ -921,7 +1155,7 @@ def build_parser():
     pr.add_argument("--json", action="store_true")
     pr.set_defaults(func=cmd_proposals)
 
-    ap = make("approve", "作者确认提议（确认后才允许 AI 固化规则）")
+    ap = make("approve", "兼容命令：手动确认提议（全自动流程不经过此步）")
     ap.add_argument("id")
     ap.add_argument("--note")
     ap.set_defaults(func=lambda a: set_proposal_status(a, "approved", "note"))
@@ -937,6 +1171,16 @@ def build_parser():
                    choices=("no-recurrence", "recurred", "improved", "no-data"))
     v.add_argument("--evidence", required=True)
     v.set_defaults(func=cmd_verify)
+
+    au = make("auto", "第 44 条 全自动进化：settle / queue / applied / defer / rollback / status")
+    au.add_argument("action", choices=("settle", "queue", "applied", "defer", "rollback", "status"))
+    au.add_argument("id_pos", nargs="?", help="任务 ID（applied/defer/rollback 用，也可写 --id）")
+    au.add_argument("--id")
+    au.add_argument("--files", help="本次固化改动的技能内相对路径，逗号分隔")
+    au.add_argument("--evidence", help="固化证据（必填，禁止凭感觉宣称已固化）")
+    au.add_argument("--reason", help="defer / rollback 的原因（必填，不静默）")
+    au.add_argument("--json", action="store_true")
+    au.set_defaults(func=cmd_auto)
 
     st = make("status", "打印自我进化状态总览")
     st.set_defaults(func=cmd_status)
