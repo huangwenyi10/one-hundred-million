@@ -1176,6 +1176,38 @@
       "no_issues": false,
       "regression_dims": [],
       "notes": "好:本机实跑模拟三笔账数字清晰可复现/双源L1权威;坑:diagram-stage内来源行bottom基准错压nodebox(自动门禁盲区靠目检发现);下次改:make_ppt.py固定给stage内src-note scoped bottom22px"
+    },
+    {
+      "episode": "74",
+      "date": "2026-12-08",
+      "title": "坏消息怎么向上汇报",
+      "camp": "管理训练营",
+      "tier": "M",
+      "scores": {
+        "content": 9.0,
+        "visual": 8.0,
+        "audio": 9.0,
+        "subtitle": 10.0,
+        "delivery": 9.0
+      },
+      "evidence": {
+        "content": "content_depth PASS 量化1.77/千字闭环5/5；双源L1 HBR四步框架；本机实跑bad_news_experiment.py",
+        "visual": "14页全营白底管理黄accent#B58600；bg_theme HTML+14帧PASS；visual_presence 10/14载体71%；subtitle_band 14帧全净；返工2处（代码页1行+箭头裸→）已修",
+        "audio": "gen_sync_subs 14段319.58s/111cues；check_sync PASS偏差0.07s；固定音色YunxiNeural",
+        "subtitle": "111条字幕逐字一致；代理5处restore零残留；末尾标点清零；verify_burn 3点PASS",
+        "delivery": "成片319.60s/9.6MB/1920x1080；7点目检全过；合规0BLOCK/0WARN；发布包11项+双封面；目录管理营#16"
+      },
+      "rework_count": 2,
+      "author_rejections": 0,
+      "gate_failures": 2,
+      "learning_ids": [
+        "L134",
+        "L135",
+        "L136"
+      ],
+      "no_issues": false,
+      "regression_dims": [],
+      "notes": ""
     }
   ]
 }
