@@ -1442,7 +1442,8 @@
         "aiAngle": "AI 辅助生成周报与风险扫描",
         "handsOn": false,
         "risk": "",
-        "status": "unused"
+        "status": "done",
+        "updatedAt": "2026-12-08T00:04:02"
       },
       {
         "id": "MGT-09",
