@@ -14,9 +14,9 @@
       "approved_at": null,
       "approved_note": null,
       "verification": {
-        "result": null,
-        "evidence": null,
-        "at": null
+        "result": "no-recurrence",
+        "evidence": "期号75 发布/封面_4x3.png与封面_3x4.png均用textbbox逐行累加+相邻块不重叠/末块不出画幅双断言，生成PASS，目检无裁切重叠",
+        "at": "2026-12-08T12:25:28"
       },
       "auto_approved_at": "2026-12-07",
       "migrated_from": "pending_author"
@@ -33,9 +33,9 @@
       "approved_at": null,
       "approved_note": null,
       "verification": {
-        "result": null,
-        "evidence": null,
-        "at": null
+        "result": "no-recurrence",
+        "evidence": "期号75 全量合规0BLOCK/0WARN；后台文档元描述行未再误报；本期6BLOCK均为真实内容红线词（极致/万能/终身）已改稿",
+        "at": "2026-12-08T12:25:29"
       },
       "auto_approved_at": "2026-12-07",
       "migrated_from": "pending_author"
@@ -52,9 +52,9 @@
       "approved_at": null,
       "approved_note": null,
       "verification": {
-        "result": null,
-        "evidence": null,
-        "at": null
+        "result": "no-recurrence",
+        "evidence": "期号75 抖音发布设置.md/标题标签.md 未再触发元描述误报；脚本后台文档白名单生效",
+        "at": "2026-12-08T12:25:29"
       },
       "auto_approved_at": "2026-12-07",
       "migrated_from": "pending_author"
@@ -71,9 +71,9 @@
       "approved_at": null,
       "approved_note": null,
       "verification": {
-        "result": null,
-        "evidence": null,
-        "at": null
+        "result": "improved",
+        "evidence": "期号75 visual_plan声明10>落实9被visual_presence双向核对确定性拦截，逐页改标'—'后PASS；门有效，作者侧plan编写仍需按页对齐（L139）",
+        "at": "2026-12-08T12:25:29"
       },
       "auto_approved_at": "2026-12-07",
       "migrated_from": "pending_author"
