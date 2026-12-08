@@ -1613,7 +1613,7 @@
       },
       {
         "id": "SFT-06",
-        "title": "个人品牌从哪开始",
+        "title": "个人品牌从哪里起步",
         "dimension": "自我认知与定位",
         "angle": "不追热点的定位方法，优势识别的一个实操路径",
         "tier": "M",
@@ -1622,7 +1622,8 @@
         "aiAngle": "AI 时代个人 IP 与内容杠杆",
         "handsOn": true,
         "risk": "",
-        "status": "unused"
+        "status": "done",
+        "updatedAt": "2026-12-08T12:22:30"
       },
       {
         "id": "SFT-07",
