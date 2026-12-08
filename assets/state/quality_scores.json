@@ -1208,6 +1208,39 @@
       "no_issues": false,
       "regression_dims": [],
       "notes": ""
+    },
+    {
+      "episode": "75",
+      "date": "2026-12-08",
+      "title": "个人品牌从哪里起步",
+      "camp": "软技能训练营",
+      "tier": "M",
+      "scores": {
+        "content": 9.0,
+        "visual": 8.0,
+        "audio": 9.0,
+        "subtitle": 10.0,
+        "delivery": 8.0
+      },
+      "evidence": {
+        "content": "content_depth PASS 量化9.66/千字·闭环5/5·双L1 Gallup+HBR·实跑1/6vs4/6",
+        "visual": "12页白底PASS·visual_presence 9/12·stat多卡片重叠目检返工",
+        "audio": "12段320.52s·check_sync PASS偏差0.05s",
+        "subtitle": "108条字幕·verify_burn 3点PASS·字幕带12帧全净",
+        "delivery": "成片320.53s·合规0BLOCK·抽帧6点目检·待作者审核"
+      },
+      "rework_count": 4,
+      "author_rejections": 0,
+      "gate_failures": 2,
+      "learning_ids": [
+        "L137",
+        "L138",
+        "L139",
+        "L140"
+      ],
+      "no_issues": false,
+      "regression_dims": [],
+      "notes": ""
     }
   ]
 }
