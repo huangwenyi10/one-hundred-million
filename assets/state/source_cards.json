@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "next_id": 76,
+  "next_id": 78,
   "cards": [
     {
       "id": "SC001",
@@ -1122,6 +1122,36 @@
       "status": "valid",
       "used_in": [
         "坏消息怎么向上汇报"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC076",
+      "claim": "盖洛普CliftonStrengths：超过3800万人使用，34个才干主题归4领域；了解并运用自身优势者工作投入可能性6倍、每天发挥所长可能性6倍、生活质量非常好3倍（大样本自陈统计，非因果实验）",
+      "source": "Gallup CliftonStrengths 官方（gallup.com/cliftonstrengths）",
+      "level": "L1",
+      "version": "抓取 2026-12-08",
+      "conditions": "大样本自陈统计·非因果实验",
+      "verified_at": "2026-12-08",
+      "review_due": "2027-06-06",
+      "status": "valid",
+      "used_in": [
+        "期号75 个人品牌从哪里起步"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC077",
+      "claim": "个人品牌七步法/HBR访谈：品牌从别人对你的印象出发而非自我推销；个人品牌需真实，扮演会累垮；建议每年盘点1次技能/印象/想被记住的东西",
+      "source": "Harvard Business Review（Avery 个人品牌七步法 2023 访谈）",
+      "level": "L1",
+      "version": "抓取 2026-12-08",
+      "conditions": "访谈与框架·非量化实验",
+      "verified_at": "2026-12-08",
+      "review_due": "2027-06-06",
+      "status": "valid",
+      "used_in": [
+        "期号75 个人品牌从哪里起步"
       ],
       "review_history": []
     }
