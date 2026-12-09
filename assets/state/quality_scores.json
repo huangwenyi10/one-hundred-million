@@ -1241,6 +1241,38 @@
       "no_issues": false,
       "regression_dims": [],
       "notes": ""
+    },
+    {
+      "episode": "76",
+      "date": "2026-12-09",
+      "title": "架构评审，怎么才不吵成一片",
+      "camp": "架构师训练营",
+      "tier": "M",
+      "scores": {
+        "content": 9.0,
+        "visual": 8.0,
+        "audio": 9.0,
+        "subtitle": 10.0,
+        "delivery": 8.0
+      },
+      "evidence": {
+        "content": "content_depth PASS·1668字M档·闭环5/5·具名案例(AWS ARB/APN)+本机实跑实验",
+        "visual": "10/12载体83%·bg_theme+visual_presence PASS·表格页双head bug返工",
+        "audio": "12段308.42s·check_sync偏差0.07s·固定音色Yunxi",
+        "subtitle": "字幕107条逐字一致·代理字零残留·verify_burn 3点PASS",
+        "delivery": "成片308.43s/10.66MB·全量合规0BLOCK·发布包11项·双head/段页错位返工2次"
+      },
+      "rework_count": 3,
+      "author_rejections": 0,
+      "gate_failures": 2,
+      "learning_ids": [
+        "L141",
+        "L142",
+        "L143"
+      ],
+      "no_issues": false,
+      "regression_dims": [],
+      "notes": "好：双源L1(ARB官方+APN官方)扎实，本机实验量化到位。坑：自制make_ppt双head致样式失效、拆段落致字画错位，均目检兜底发现(自动门禁盲区)。下次改：make_ppt生成后先grep </head>计数=1、改段前先逐项核对段首↔页标题。"
     }
   ]
 }
