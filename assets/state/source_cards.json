@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "next_id": 78,
+  "next_id": 80,
   "cards": [
     {
       "id": "SC001",
@@ -1152,6 +1152,36 @@
       "status": "valid",
       "used_in": [
         "期号75 个人品牌从哪里起步"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC078",
+      "claim": "AWS架构评审委员会ARB 8步法：高管背书/规范单一来源/明确干系人/门禁加决策留痕/例外流程/文档中央库/分级加自动化/评审引导人；评审是对话不是审计，引导人非单一决策者，例外须设过期日",
+      "source": "AWS Architecture Blog: Build and operate an effective ARB",
+      "level": "L1",
+      "version": "2025-04-14",
+      "conditions": "官方工程博客署名最佳实践，无需测试条件",
+      "verified_at": "2026-12-09",
+      "review_due": "2027-06-07",
+      "status": "valid",
+      "used_in": [
+        "架构评审，怎么才不吵成一片"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC079",
+      "claim": "AWS Well-Architected评审：总长3-4小时、每题4-5分钟，how开放式提问优于do-you封闭式提问，跑题温和拉回、不提前跳未来方案",
+      "source": "AWS APN Blog: 7 Tips for Well-Architected Reviews",
+      "level": "L1",
+      "version": "2021-04-21",
+      "conditions": "官方博客署名最佳实践",
+      "verified_at": "2026-12-09",
+      "review_due": "2027-06-07",
+      "status": "valid",
+      "used_in": [
+        "架构评审，怎么才不吵成一片"
       ],
       "review_history": []
     }
