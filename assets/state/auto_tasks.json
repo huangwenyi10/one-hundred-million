@@ -61,6 +61,21 @@
       "applied_at": "2026-12-08",
       "applied_evidence": "Step6 1.9门禁新增P004固化口径：visual_plan载体列只填脚本识别class、封面/金句/过渡/收束标—不计声明；本期改标后声明10=落实10 PASS",
       "rollback_reason": ""
+    },
+    {
+      "id": "P005",
+      "type": "distill",
+      "summary": "蒸馏：L144,L145 → 待定条款",
+      "detail": "同根因第 2 次出现（固定规范第 40 条④）。建议固化为 SKILL.md 条款 / 脚本硬门禁；能脚本化的优先脚本化。",
+      "evidence": "登记编号：L144,L145",
+      "status": "applied",
+      "queued_at": "2026-12-10",
+      "files": [
+        "SKILL.md"
+      ],
+      "applied_at": "2026-12-10",
+      "applied_evidence": "L144/L145 同根因第2次复发后已写入固定规范第37条⑤与⑤-b：标题带强调字白色系、flow/diagram 连线禁裸箭头；期号77重导帧目检PASS",
+      "rollback_reason": ""
     }
   ]
 }
