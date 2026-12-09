@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "next_id": 80,
+  "next_id": 82,
   "cards": [
     {
       "id": "SC001",
@@ -1182,6 +1182,36 @@
       "status": "valid",
       "used_in": [
         "架构评审，怎么才不吵成一片"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC080",
+      "claim": "派生指标 = 原子指标 + 业务限定 + 统计周期 + 维度组合（统计粒度）；业务限定类似SQL where条件且不含时间区间；原子指标是对统计口径和算法的抽象",
+      "source": "阿里云帮助中心 Dataphin 规范建模 https://help.aliyun.com/zh/dataphin/semimanaged-v4/user-guide/data-modeling-research-and-development",
+      "level": "L1",
+      "version": "在线文档·抓取2026-12-10",
+      "conditions": "Dataphin 规范建模；公式与字段解释来自官方文档",
+      "verified_at": "2026-12-10",
+      "review_due": "2027-06-08",
+      "status": "valid",
+      "used_in": [
+        "指标体系，为什么越做越乱"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC081",
+      "claim": "HEART 是以用户为中心的度量框架，给出从产品目标映射到指标的过程（Goal→Signal→Metric）",
+      "source": "Google Research pub36299 https://research.google/pubs/pub36299/",
+      "level": "L1",
+      "version": "在线论文页·抓取2026-12-10",
+      "conditions": "论文摘要明确 user-centered metrics + process for mapping product goals to metrics",
+      "verified_at": "2026-12-10",
+      "review_due": "2027-06-08",
+      "status": "valid",
+      "used_in": [
+        "指标体系，为什么越做越乱"
       ],
       "review_history": []
     }
