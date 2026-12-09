@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "next_id": 5,
+  "next_id": 6,
   "proposals": [
     {
       "id": "P001",
@@ -77,6 +77,24 @@
       },
       "auto_approved_at": "2026-12-07",
       "migrated_from": "pending_author"
+    },
+    {
+      "id": "P005",
+      "type": "distill",
+      "created_at": "2026-12-10",
+      "episode": "",
+      "summary": "蒸馏：L144,L145 → 待定条款",
+      "detail": "同根因第 2 次出现（固定规范第 40 条④）。建议固化为 SKILL.md 条款 / 脚本硬门禁；能脚本化的优先脚本化。",
+      "evidence": "登记编号：L144,L145",
+      "status": "applied",
+      "auto_approved_at": "2026-12-10",
+      "approved_at": null,
+      "approved_note": null,
+      "verification": {
+        "result": null,
+        "evidence": null,
+        "at": null
+      }
     }
   ]
 }
