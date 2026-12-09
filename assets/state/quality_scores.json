@@ -1273,6 +1273,38 @@
       "no_issues": false,
       "regression_dims": [],
       "notes": "好：双源L1(ARB官方+APN官方)扎实，本机实验量化到位。坑：自制make_ppt双head致样式失效、拆段落致字画错位，均目检兜底发现(自动门禁盲区)。下次改：make_ppt生成后先grep </head>计数=1、改段前先逐项核对段首↔页标题。"
+    },
+    {
+      "episode": "77",
+      "date": "2026-12-10",
+      "title": "指标体系，为什么越做越乱",
+      "camp": "大数据训练营",
+      "tier": "M",
+      "scores": {
+        "content": 9.0,
+        "visual": 8.0,
+        "audio": 9.0,
+        "subtitle": 10.0,
+        "delivery": 8.0
+      },
+      "evidence": {
+        "content": "content_depth_check PASS：1466字M档·量化22.51/千字·闭环5/5·最长无量化250字",
+        "visual": "bg_theme+subtitle_band全过；visual_presence 10/13=77%；目检返工2处（标题带强调字/裸箭头）已修",
+        "audio": "zh-CN-YunxiNeural固定音色；13段282.62s；check_sync PASS偏差0.06s",
+        "subtitle": "101条字幕；polyphone代理1处restore零残留；verify_burn三点PASS；末尾无标点单行",
+        "delivery": "成片282.63s/9.77MB；合规0BLOCK/0WARN；五点目检全过；发布包齐；成片待作者审核"
+      },
+      "rework_count": 2,
+      "author_rejections": 0,
+      "gate_failures": 1,
+      "learning_ids": [
+        "L144",
+        "L145",
+        "L146"
+      ],
+      "no_issues": false,
+      "regression_dims": [],
+      "notes": "双L1官方文档+本机实跑四组数值；下次写make_ppt时标题带文字直接白色系、flow连线直接文字标签"
     }
   ]
 }
