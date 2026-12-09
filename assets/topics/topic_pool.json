@@ -314,7 +314,9 @@
         "aiAngle": "AI 辅助指标定义与血缘推断",
         "handsOn": false,
         "risk": "",
-        "status": "unused"
+        "status": "done",
+        "reason": "出片完成：指标体系，为什么越做越乱（M档·大数据训练营·数据应用与价值）",
+        "updatedAt": "2026-12-10T00:14:59"
       },
       {
         "id": "BIG-05",
