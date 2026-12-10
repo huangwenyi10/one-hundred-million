@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "next_id": 82,
+  "next_id": 84,
   "cards": [
     {
       "id": "SC001",
@@ -1212,6 +1212,36 @@
       "status": "valid",
       "used_in": [
         "指标体系，为什么越做越乱"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC082",
+      "claim": "深层网络反复乘同一矩阵W，连乘t次等价W^t=diag(λ)^t，|λ|>1梯度爆炸、|λ|<1梯度消失",
+      "source": "Goodfellow《Deep Learning》8.2.5 (deeplearningbook.org)",
+      "level": "L1",
+      "version": "2016",
+      "conditions": "连乘次数t; 特征值λ",
+      "verified_at": "2026-12-10",
+      "review_due": "2027-06-08",
+      "status": "valid",
+      "used_in": [
+        "loss 突然变 NaN，问题出在哪"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC083",
+      "claim": "PyTorch clip_grad_norm_按范数裁剪梯度，默认L2范数(norm_type=2.0)、原地修改，写在backward之后step之前；按范数缩放只改长度不改方向",
+      "source": "PyTorch 2.15 官方 torch.nn.utils.clip_grad_norm_ 文档",
+      "level": "L1",
+      "version": "2.15",
+      "conditions": "max_norm=1.0; norm_type=2.0",
+      "verified_at": "2026-12-10",
+      "review_due": "2027-06-08",
+      "status": "valid",
+      "used_in": [
+        "loss 突然变 NaN，问题出在哪"
       ],
       "review_history": []
     }
