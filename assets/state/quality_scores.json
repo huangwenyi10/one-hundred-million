@@ -1336,6 +1336,36 @@
       "no_issues": false,
       "regression_dims": [],
       "notes": ""
+    },
+    {
+      "episode": "79",
+      "date": "2026-12-11",
+      "title": "PRD 评审，真正会看的是这四段",
+      "camp": "产品经理训练营",
+      "tier": "M",
+      "scores": {
+        "content": 9.0,
+        "visual": 8.0,
+        "audio": 9.0,
+        "subtitle": 10.0,
+        "delivery": 8.0
+      },
+      "evidence": {
+        "content": "content_depth PASS·量化3.83/千字·双源L1(Atlassian+ProductPlan)·本机实跑0/4vs4/4",
+        "visual": "bg_theme PASS·visual_presence 8/11=73%·subtitle_band 11帧全净·目检5点全过(L149代码页返工已修)",
+        "audio": "gen_sync_subs 11段233.66s·check_sync偏差0.05s·固定音色YunxiNeural",
+        "subtitle": "verify_burn PASS 3点水印+字幕OK·字幕==口播稿·95cues无重叠",
+        "delivery": "成片233.67s/7.8MB/1920x1080 h264+aac·发布包10项·全量合规0BLOCK"
+      },
+      "rework_count": 1,
+      "author_rejections": 0,
+      "gate_failures": 0,
+      "learning_ids": [
+        "L149"
+      ],
+      "no_issues": false,
+      "regression_dims": [],
+      "notes": "好:双源权威互证+实战脚本实跑+全门禁一次过。坑:代码页长行侧溢属自动门禁盲区，靠目检兜底(L149)。下次改:code-page单行≤55字符，导帧后逐行目检代码完整性。"
     }
   ]
 }
