@@ -1305,6 +1305,37 @@
       "no_issues": false,
       "regression_dims": [],
       "notes": "双L1官方文档+本机实跑四组数值；下次写make_ppt时标题带文字直接白色系、flow连线直接文字标签"
+    },
+    {
+      "episode": "78",
+      "date": "2026-12-10",
+      "title": "loss 突然变 NaN，问题出在哪",
+      "camp": "AI训练营",
+      "tier": "M",
+      "scores": {
+        "content": 9.0,
+        "visual": 9.0,
+        "audio": 9.0,
+        "subtitle": 10.0,
+        "delivery": 8.0
+      },
+      "evidence": {
+        "content": "content_depth PASS闭环5/5量化2.86/千字·双L1源(Goodfellow8.2.4/8.2.5+PyTorch2.15)·本机实跑λ^t与裁剪数值上屏",
+        "visual": "bg_theme全白PASS·visual_presence 15/19载体79%·subtitle_band 19帧全净·代码页深底浅字逐行清晰目检",
+        "audio": "edge-tts YunxiNeural·check_sync偏差0.08s·19段真实时间轴",
+        "subtitle": "149cues字幕==口播稿·多音字restore零残留·verify_burn 3点避让全OK",
+        "delivery": "成片404.37s/13.4MB·发布包11项·封面双断言·但Step7待作者审核未发布"
+      },
+      "rework_count": 2,
+      "author_rejections": 0,
+      "gate_failures": 2,
+      "learning_ids": [
+        "L147",
+        "L148"
+      ],
+      "no_issues": false,
+      "regression_dims": [],
+      "notes": ""
     }
   ]
 }
