@@ -91,9 +91,9 @@
       "approved_at": null,
       "approved_note": null,
       "verification": {
-        "result": null,
-        "evidence": null,
-        "at": null
+        "result": "improved",
+        "evidence": "期号78 标题带强调字白色系(page1/3/6等)可读、flow连线全文字标签(推导/连乘/形成)、bg_theme+visual_presence+目检全PASS，P005固化条款本轮生效无复发",
+        "at": "2026-12-10T12:19:58"
       }
     }
   ]
