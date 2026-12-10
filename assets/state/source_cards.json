@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "next_id": 84,
+  "next_id": 86,
   "cards": [
     {
       "id": "SC001",
@@ -1242,6 +1242,36 @@
       "status": "valid",
       "used_in": [
         "loss 突然变 NaN，问题出在哪"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC084",
+      "claim": "PRD评审核心四段:目标why(why not what)+成功指标(可量化如满意度+15%)+假设约束+不做的事(out of scope)",
+      "source": "Atlassian PRD指南 atlassian.com/agile/product-management/requirements + ProductPlan Glossary productplan.com/glossary/product-requirements-document (官方L1)",
+      "level": "L1",
+      "version": "访问2026-12-11",
+      "conditions": "PRD写作·敏捷/瀑布通用·两源四要素互证",
+      "verified_at": "2026-12-11",
+      "review_due": "2027-06-09",
+      "status": "valid",
+      "used_in": [
+        "79"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC085",
+      "claim": "功能清单式PRD命中0/4段 vs 四段齐全4/4段·差4段(教学示意自检脚本)",
+      "source": "本机实跑 prd_four_sections_check.py Python3标准库",
+      "level": "L1",
+      "version": "2026-12-11",
+      "conditions": "教学示意合成样例·非真实业务PRD",
+      "verified_at": "2026-12-11",
+      "review_due": "2027-06-09",
+      "status": "valid",
+      "used_in": [
+        "79"
       ],
       "review_history": []
     }
