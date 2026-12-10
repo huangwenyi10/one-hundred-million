@@ -1437,3 +1437,10 @@
 - **修复**：改中性表述「文案已过词表扫描」，避免写出红线词字面；重跑全量合规 exit0（0BLOCK/0WARN）。
 - **防复发点**：写发布设置/文案的描述句时，不出现绝对化/焦虑/引流词的字面量（哪怕是否定句「无 XX」）；写作阶段对三平台文案也跑一次 douyin_compliance_check.py 前置预检（L137），别拖到 Step 7。
 - **状态**：fixed（本期改写放行）——同根因已第 N 次复发，建议交互式会话拍板 P002/P003 脚本级后台文档白名单。
+
+### L149 [排版规则] 代码页单行过长右侧被 code-block 裁切（自动门禁盲区）
+- **现象**：期号79 代码页（page_09）首次导帧目检发现第 11-12 行代码过长，`for name,pats in SECTIONS.items()}` 等尾部被 `.code-block{overflow:hidden}` 裁掉，读者看不到完整行；bg_theme/visual_presence/subtitle_band 三个自动门禁全查不出。
+- **根因**：自制 make_ppt.py 把脚本里的长列表推导式原样塞进 `.code-line`，单行字符数超过 code-block 可视宽度（约 60 字符）；L124/L134 修的是「裸换行折叠」与「嵌 diagram-stage」，未覆盖「行过长侧溢」这一表现。
+- **修复**：改写 check() 为紧凑多行写法（`return [n for n,pats in SECTIONS.items() if any(re.search(p,text,re.I) for p in pats)]` 拆成 3 行），总行数 13 行仍在 10-25 行内、每行不超宽；重导帧目检 13 行全完整无裁切 → 重合成重烧 verify_burn PASS。
+- **防复发点**：写 code-page 代码行时，单行控制在约 ≤55 字符（含缩进），长表达式拆成多行；导帧后必须目检代码页逐行完整（自动门禁只查背景/载体/字幕带，不查代码行是否溢出），这是第 2 类代码页目检盲区（继 L124 折叠、L134 嵌 stage 之后）。
+- **状态**：fixed（本期重导帧目检 13 行全完整 PASS）。
