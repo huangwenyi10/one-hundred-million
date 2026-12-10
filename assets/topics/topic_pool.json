@@ -799,7 +799,8 @@
         "aiAngle": "AI 生成 PRD 初稿再人工改的分工",
         "handsOn": false,
         "risk": "",
-        "status": "unused"
+        "status": "done",
+        "updatedAt": "2026-12-11T00:03:22"
       },
       {
         "id": "PRD-05",
