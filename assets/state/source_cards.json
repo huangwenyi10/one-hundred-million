@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "next_id": 86,
+  "next_id": 88,
   "cards": [
     {
       "id": "SC001",
@@ -1272,6 +1272,36 @@
       "status": "valid",
       "used_in": [
         "79"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC086",
+      "claim": "MDN: forEach expects a synchronous function—does not wait for promises;回调返回值丢弃、返回undefined;官方例ratings[5,4,5]累加直觉14实际0(await推迟到微任务/log同步先执行)",
+      "source": "MDN Array.forEach developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach",
+      "level": "L1",
+      "version": "访问2026-12-11",
+      "conditions": "",
+      "verified_at": "2026-12-11",
+      "review_due": "2027-06-09",
+      "status": "valid",
+      "used_in": [
+        "80"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC087",
+      "claim": "顺序for...of+await/并发map+Promise.all/看全结果allSettled;map收集返回值forEach丢弃;本机Node22串行604ms并行303ms(模拟延时100/200/300ms教学示意非线上真实指标)",
+      "source": "MDN Using promises#Composition + 本机实跑for_each_await_experiment.js",
+      "level": "L1",
+      "version": "2026-12-11",
+      "conditions": "",
+      "verified_at": "2026-12-11",
+      "review_due": "2027-06-09",
+      "status": "valid",
+      "used_in": [
+        "80"
       ],
       "review_history": []
     }
