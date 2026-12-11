@@ -1444,3 +1444,10 @@
 - **修复**：改写 check() 为紧凑多行写法（`return [n for n,pats in SECTIONS.items() if any(re.search(p,text,re.I) for p in pats)]` 拆成 3 行），总行数 13 行仍在 10-25 行内、每行不超宽；重导帧目检 13 行全完整无裁切 → 重合成重烧 verify_burn PASS。
 - **防复发点**：写 code-page 代码行时，单行控制在约 ≤55 字符（含缩进），长表达式拆成多行；导帧后必须目检代码页逐行完整（自动门禁只查背景/载体/字幕带，不查代码行是否溢出），这是第 2 类代码页目检盲区（继 L124 折叠、L134 嵌 stage 之后）。
 - **状态**：fixed（本期重导帧目检 13 行全完整 PASS）。
+
+### L150 [排版规则] 自制柱图页模板.bar{height:100%}覆盖inline高度致两柱等高、来源行压数值标签
+- **现象**：期号80 柱图页（page_08）首次导帧目检发现两根柱（604ms/303ms）几乎等高，inline `style="height:300px/150px"` 未生效；且来源说明行压住柱底数值标签；bg_theme/visual_presence 不查柱高比例、subtitle_band 首跑还因柱体下沉 FAIL（6633 非白像素）。
+- **根因**：模板 `.bar{flex:1;height:100%}`（justify-content:flex-end）优先级压过写在 `.bar` 上的 inline height，inline height 须落在 `.bar .col` 才生效；沿用模板 `.bars/.bar/.col` 命名空间又在 flex-end 栈里把柱体推低，连带来源行与数值标签重叠。
+- **修复**：弃用模板 `.bars/.bar` 命名，改自定义 `.bchart/.bcol/.bfill/.bval`（bfill 带 inline height 340px/170px=2:1，父级 .bchart 定高610px、align-items:flex-end），来源行 `.bars-note` bottom 205px 上移；重导帧 → subtitle_band 11帧全净 → 重合成重烧 verify_burn PASS（3点）。
+- **防复发点**：自制柱状图不与模板 `.bar/.bars` 共用类名（模板 `.bar{height:100%}` 会吞 inline 高度）；柱高 inline height 写在填充柱元素上、父容器显式定高 + flex-end；导帧后必跑 subtitle_band_check 并目检柱高比例与数值/来源不重叠（自动门禁盲区：不查柱高语义）。
+- **状态**：fixed（本期重导帧重合成重烧 PASS；同族第 1 次，若复发需蒸馏为图表脚本门禁）。
