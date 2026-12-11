@@ -1019,7 +1019,8 @@
         "aiAngle": "",
         "handsOn": true,
         "risk": "",
-        "status": "unused"
+        "status": "done",
+        "updatedAt": "2026-12-11T12:17:33"
       },
       {
         "id": "FED-06",
