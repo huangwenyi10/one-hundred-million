@@ -1366,6 +1366,36 @@
       "no_issues": false,
       "regression_dims": [],
       "notes": "好:双源权威互证+实战脚本实跑+全门禁一次过。坑:代码页长行侧溢属自动门禁盲区，靠目检兜底(L149)。下次改:code-page单行≤55字符，导帧后逐行目检代码完整性。"
+    },
+    {
+      "episode": "80",
+      "date": "2026-12-11",
+      "title": "forEach 为什么等不了 await",
+      "camp": "前端训练营",
+      "tier": "M",
+      "scores": {
+        "content": 9.0,
+        "visual": 8.0,
+        "audio": 9.0,
+        "subtitle": 10.0,
+        "delivery": 9.0
+      },
+      "evidence": {
+        "content": "content_depth PASS·量化2.92/千字·闭环5/5·MDN双L1+本机实跑三写法",
+        "visual": "11页PPT白底·visual_presence 8/11=73%·柱图目检2:1修复L150·subtitle_band 11帧全净",
+        "audio": "固定音色YunxiNeural·216.36s·check_sync偏差0.05s·多音字restore零残留",
+        "subtitle": "字幕81条==口播稿·verify_burn 3点全OK·单行不遮挡",
+        "delivery": "发布包11项·合规0BLOCK·目录#15·封面textbbox双断言"
+      },
+      "rework_count": 1,
+      "author_rejections": 0,
+      "gate_failures": 1,
+      "learning_ids": [
+        "L150"
+      ],
+      "no_issues": false,
+      "regression_dims": [],
+      "notes": ""
     }
   ]
 }
