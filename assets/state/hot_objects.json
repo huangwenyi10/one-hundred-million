@@ -1,0 +1,15 @@
+{
+  "schema": "one-hundred-million/hot-objects/v1",
+  "updated": "2026-12-12",
+  "note": "热门生态对象（中间件/技术栈/skill/网站/开源项目）的**对象级去重台账**，与 check_recorded.py 的标题级去重并行、不可互相替代。对象级键 = 对象名|版本|首见日期；同一对象换新版本或出现重大变化须换键重出。只记已交付的对象，不记候选。",
+  "fields": {
+    "eventKey": "对象名|版本|YYYY-MM-DD（去重键，与口播标题无关）",
+    "objectName": "一手源中的实际对象名，不用别名猜测",
+    "category": "中间件|技术栈|skill|网站|开源项目",
+    "camp": "9 大训练营之一（热门生态对象不是训练营、不新设栏目）",
+    "firstSeen": "YYYY-MM-DD（近 30 天可核热度信号的日期）",
+    "title": "已交付视频标题",
+    "sources": "L1 一手源数量与出处"
+  },
+  "covered": []
+}
