@@ -131,7 +131,7 @@ python3 scripts/migrate_syllabus_state.py --workspace <工作区> --apply    # �
 python3 scripts/migrate_syllabus_state.py --export --workspace <工作区>   # 反向导出（旧客户端兼容）
 ```
 
-- 迁移脚本退出码：`0` 已同步 / 无需动，`3` 未找到旧文件（**正常**，多数工作区从未生产过其余 8 类），`1` 出错。
+- 迁移脚本退出码：`0` 已同步 / 无需动，`3` 未找到旧文件（**正常**，多数工作区从未生产过其余 9 类），`1` 出错。
 - 旧工作区文件**保留不动**（只读参考），别回手改——改了对技能内无效。
 
 ---
