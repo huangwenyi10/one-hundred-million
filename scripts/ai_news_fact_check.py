@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""AI新闻训练营 · 事实形态门禁（确定性文本检查 · 仅标准库）
+"""AI热点新闻（资讯栏目 · 非训练营）· 事实形态门禁（确定性文本检查 · 仅标准库）
 
 用途（见 references/ai-news.md §4）：
-  资讯线是编造风险最高的一类内容，写稿后、进入 Step 2 前跑本脚本，
+  AI热点新闻资讯栏目是编造风险最高的一类内容，写稿后、进入 Step 2 前跑本脚本，
   拦住「未证实话术 / 无来源台账 / L1 一手源不足 / 超时效 / 无动手验证」。
 
   ⚠️ 本脚本只管**形态**，不证明事实为真。每个数字、日期、版本、价格、
@@ -16,7 +16,7 @@
       [--event-date YYYY-MM-DD] [--max-age 7]
 
 台账 build/ai_news_sources.md 格式（纯文本，键值行 + 源行）：
-  # AI新闻事实台账
+  # AI热点新闻事实台账
   eventKey: 某厂|发布某模型|2026-12-10
   eventDate: 2026-12-10
   line: 模型发布
@@ -78,7 +78,7 @@ def parse_ledger(path, out):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="AI新闻训练营事实形态门禁")
+    ap = argparse.ArgumentParser(description="AI热点新闻（资讯栏目）事实形态门禁")
     ap.add_argument("script", help="口播稿 .txt 路径")
     ap.add_argument("--sources", required=True, help="build/ai_news_sources.md 事实台账")
     ap.add_argument("--event-date", default=None, help="事件日期 YYYY-MM-DD（缺省取台账 eventDate）")
@@ -156,7 +156,7 @@ def main(argv=None):
     # 5. 汇总
     blocks = [x for x in out if x[0] == "BLOCK"]
     warns = [x for x in out if x[0] == "WARN"]
-    print(f"\nAI新闻事实形态门禁：{os.path.basename(args.script)} / {os.path.basename(args.sources)}")
+    print(f"\nAI热点新闻事实形态门禁：{os.path.basename(args.script)} / {os.path.basename(args.sources)}")
     print(f"  L1={len(l1)} L2={len(l2)} 源行={len(sources)}  新闻线={kv.get('line', '—')}")
     for level, tag, detail in out:
         print(f"  [{level}] {tag}：{detail}")
