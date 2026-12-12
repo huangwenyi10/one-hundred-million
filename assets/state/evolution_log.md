@@ -194,3 +194,17 @@
 - `2026-12-12 18:58` 评分 82-evo《技能体系改造：抖音数据自动回填闭环+B环提档修复》 总分 45.0｜退步:无｜登记:L155,L156
 - `2026-12-12 18:59` 自动固化 P008 显式延后：提档提议需结合各维当期门禁输出(content_depth密度/visual各门禁通过率/audio check_sync偏差)逐项定目标值；本轮为体系改造轮(episode 82-evo)无对应画面/音频/字幕实测门禁数据，禁止凭空定阈值。下轮生产轮结合真实门禁证据固化，延后不豁免（brief会自动重新入队）。（不静默，下轮 brief 重新入队）
 - `2026-12-12 18:59` [auto_evolve] 静态回归通过：8 个改动文件；提交并推送：auto(evolve): 82-evo 全自动进化固化（8 files）（全自动，无需作者确认）
+- `2026-12-12 20:59` [auto_evolve] 静态回归通过：19 个改动文件；提交并推送：feat(camp): 新增第10营 AI新闻训练营（资讯线+信号品红封面配色+事实形态门禁）（全自动，无需作者确认）
+- `2026-12-12 21:00` [auto_evolve] [FAIL] 推送未成功：推送脚本 exit 1：Traceback (most recent call last):
+  File "/Users/ay/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/urllib/request.py", line 1319, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              encode_chunked=req.has_header('Transfer-encoding'))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ → 已写 push_pending.json，下次开工首事重试
+- `2026-12-12 21:01` [auto_evolve] 开工重试推送：19 个文件（上次原因 推送脚本 exit 1：Traceback (most recent call last):
+  File "/Users/ay/.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/urllib/request.py", line 1319, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              encode_chunked=req.has_header('Transfer-encoding'))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^）
+- `2026-12-12 21:01` [auto_evolve] 静态回归通过：21 个改动文件；提交并推送：feat(camp): 新增第10营 AI新闻训练营（资讯线+信号品红封面配色+事实形态门禁）（全自动，无需作者确认）
