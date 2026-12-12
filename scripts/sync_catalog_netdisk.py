@@ -26,7 +26,7 @@ import argparse, json, os, re, sys
 
 CATEGORIES = [
     "架构师训练营", "大数据训练营", "AI 训练营", "产品经理训练营", "前端训练营",
-    "测试训练营", "管理训练营", "软技能训练营", "读书训练营",
+    "测试训练营", "管理训练营", "软技能训练营", "读书训练营", "AI新闻训练营",
 ]
 CATEGORY_FILENAMES = {c: f"{i+1:02d}_{c.replace(' ', '_')}.md" for i, c in enumerate(CATEGORIES)}
 INDEX_FILENAME = "00_总览.md"
@@ -43,6 +43,8 @@ CAMP_NORM = {
     "管理训练营": "管理训练营",
     "软技能训练营": "软技能训练营",
     "读书训练营": "读书训练营",
+    "AI新闻训练营": "AI新闻训练营",
+    "AI 新闻训练营": "AI新闻训练营",
 }
 
 SUFFIX_RE = re.compile(r"_(\d{8})-(\d{2})$")
