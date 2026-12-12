@@ -92,6 +92,37 @@
       "applied_at": "2026-12-12",
       "applied_evidence": "SKILL.md 新增固定规范第45条段页1:1语义对齐门禁（写稿建segment_page_map.md+改动前逐项核对+导帧后t≈60s中段目检）；learnings L140/L143/L154 三条标题与状态标注已蒸馏至第45条；证据=期号82 L154三度复发且check_sync PASS同时成立",
       "rollback_reason": ""
+    },
+    {
+      "id": "P007",
+      "type": "distill",
+      "summary": "反馈链断裂+提档不可达双缺陷：82期平台数据全空致数据反哺门禁空转，提档条件零返工46期0次触发B环名存实亡；固化为 douyin_metrics_sync.py 自动回填链路（第46条）+ evolution audience 观众信号+brief摘要 + raise_candidates 相对水位判定",
+      "detail": "同根因第 2 次出现（固定规范第 40 条④）。建议固化为 固定规范第46条（抖音数据自动回填闭环）+ 第43条③修订；能脚本化的优先脚本化。",
+      "evidence": "作者质问视频质量无长进/点赞寥寥；metrics.csv 7列全空82期；threshold_raise 0次；单测：match_title/to_display/dry-run/audience空表/raise三分支全通过",
+      "status": "applied",
+      "queued_at": "2026-12-12",
+      "files": [
+        "SKILL.md",
+        "scripts/douyin_metrics_sync.py",
+        "scripts/evolution.py",
+        "assets/state/learnings.md"
+      ],
+      "applied_at": "2026-12-12",
+      "applied_evidence": "SKILL.md 新增第46条抖音数据自动回填闭环+Step0第2条前置sync+Step8第2条自动回填+第43条③修订(提档相对水位+观众信号独立)；新增 scripts/douyin_metrics_sync.py(status/login/fetch/backfill/sync/diagnose，登录态存技能外+XHR拦截+标题归一化+抓不到留空+幂等+dry-run+备份)；evolution.py 加 audience 子命令+brief观众信号摘要+raise_candidates相对水位(RAISE_MAX_REWORK=2)+import csv；learnings L155/L156。验证：py_compile 双脚本OK，audience空表报保守档，brief带观众信号，提档三分支单测通过，标题匹配/字段映射/dry-run单测通过",
+      "rollback_reason": ""
+    },
+    {
+      "id": "P008",
+      "type": "threshold_raise",
+      "summary": "3 个维度阈值提档（内容、音频、字幕；连续3期 ≥9 且平均返工≤2）",
+      "detail": "建议对上述维度各上调一项硬指标一档；具体目标值须由 AI 结合当期门禁输出给出并经作者确认，确认前脚本与 SKILL.md 一律不动。",
+      "evidence": "最近 3 期评分｜内容：9.0, 9.0, 9.0；音频：9.0, 9.0, 9.0；字幕：10.0, 10.0, 9.0",
+      "status": "deferred",
+      "queued_at": "2026-12-12",
+      "files": [],
+      "applied_at": null,
+      "applied_evidence": "",
+      "rollback_reason": "提档提议需结合各维当期门禁输出(content_depth密度/visual各门禁通过率/audio check_sync偏差)逐项定目标值；本轮为体系改造轮(episode 82-evo)无对应画面/音频/字幕实测门禁数据，禁止凭空定阈值。下轮生产轮结合真实门禁证据固化，延后不豁免（brief会自动重新入队）。"
     }
   ]
 }
