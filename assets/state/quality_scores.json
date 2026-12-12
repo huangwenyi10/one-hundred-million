@@ -1458,6 +1458,37 @@
       "no_issues": false,
       "regression_dims": [],
       "notes": "好：Lean LEI + Google SRE 双L1互证，本机实跑五问链0/3 vs 3/3把抽象方法论变成可核验数字；坑：初版11页段页错位，check_sync只查时长/文本/cue不查语义对齐，t=60目检才抓到(L154)；下次改：改任一段或任一页前打印段首↔页标题逐项核对，生成后固定做中段抽帧目检。免费模型仍耗尽→Auto。"
+    },
+    {
+      "episode": "82-evo",
+      "date": "2026-12-12",
+      "title": "技能体系改造：抖音数据自动回填闭环+B环提档修复",
+      "camp": "技能进化",
+      "tier": "M",
+      "scores": {
+        "content": 9.0,
+        "visual": 9.0,
+        "audio": 9.0,
+        "subtitle": 9.0,
+        "delivery": 9.0
+      },
+      "evidence": {
+        "content": "新增第46条与第43条③修订及Step0/8改造，SKILL.md全文一致可追溯",
+        "visual": "脚本改造不涉及画面，沿用原有门禁不变",
+        "audio": "脚本改造不涉及音频，沿用原有门禁不变",
+        "subtitle": "脚本改造不涉及字幕，沿用原有门禁不变",
+        "delivery": "douyin_metrics_sync五子命令加evolution audience/brief/raise改造，py_compile双OK且单测全通过"
+      },
+      "rework_count": 0,
+      "author_rejections": 0,
+      "gate_failures": 0,
+      "learning_ids": [
+        "L155",
+        "L156"
+      ],
+      "no_issues": false,
+      "regression_dims": [],
+      "notes": "本轮为技能体系自我改造(episode 82-evo)非视频生产轮：补断掉观众反馈链(第46条抖音自动回填)+修复不可达B环提档条件。既有硬门禁未放宽。待作者一次性扫码授权后验证真实数据入库(P007待verify)。"
     }
   ]
 }
