@@ -1428,6 +1428,36 @@
       "no_issues": false,
       "regression_dims": [],
       "notes": ""
+    },
+    {
+      "episode": "82",
+      "date": "2026-12-12",
+      "title": "项目延期，复盘别只怪需求变了",
+      "camp": "管理训练营",
+      "tier": "M",
+      "scores": {
+        "content": 9.0,
+        "visual": 8.0,
+        "audio": 9.0,
+        "subtitle": 10.0,
+        "delivery": 8.0
+      },
+      "evidence": {
+        "content": "'content_depth_check PASS·量化点14个/密度8.26每千字·实战形态命中具名案例·写作阶段合规预检0BLOCK'",
+        "visual": "'bg_theme_check HTML+11帧PASS·visual_presence_check 8/11载体PASS·subtitle_band_check 11帧全净·L154段页错位返工后t=60目检PASS'",
+        "audio": "'gen_sync_subs 11段·check_sync.py PASS偏差0.05s·多音字代理(更→耕/为→味/差→插)apply+TTS+restore零残留'",
+        "subtitle": "'subtitles_clean.srt还原无代理字·verify_burn.py 3点(t=27.51/172.31/316.32)水印+字幕全OK'",
+        "delivery": "'成片343.90s/11127599bytes/1920×1080 h264+aac/30fps·发布包11件+双封面·全量合规0BLOCK/0WARN·metrics+目录+rotation写回'"
+      },
+      "rework_count": 1,
+      "author_rejections": 0,
+      "gate_failures": 1,
+      "learning_ids": [
+        "L154"
+      ],
+      "no_issues": false,
+      "regression_dims": [],
+      "notes": "好：Lean LEI + Google SRE 双L1互证，本机实跑五问链0/3 vs 3/3把抽象方法论变成可核验数字；坑：初版11页段页错位，check_sync只查时长/文本/cue不查语义对齐，t=60目检才抓到(L154)；下次改：改任一段或任一页前打印段首↔页标题逐项核对，生成后固定做中段抽帧目检。免费模型仍耗尽→Auto。"
     }
   ]
 }
