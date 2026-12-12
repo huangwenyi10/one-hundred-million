@@ -1451,3 +1451,24 @@
 - **修复**：弃用模板 `.bars/.bar` 命名，改自定义 `.bchart/.bcol/.bfill/.bval`（bfill 带 inline height 340px/170px=2:1，父级 .bchart 定高610px、align-items:flex-end），来源行 `.bars-note` bottom 205px 上移；重导帧 → subtitle_band 11帧全净 → 重合成重烧 verify_burn PASS（3点）。
 - **防复发点**：自制柱状图不与模板 `.bar/.bars` 共用类名（模板 `.bar{height:100%}` 会吞 inline 高度）；柱高 inline height 写在填充柱元素上、父容器显式定高 + flex-end；导帧后必跑 subtitle_band_check 并目检柱高比例与数值/来源不重叠（自动门禁盲区：不查柱高语义）。
 - **状态**：fixed（本期重导帧重合成重烧 PASS；同族第 1 次，若复发需蒸馏为图表脚本门禁）。
+
+### L151 [排版规则] make_ppt 标题带强调字 W 常量漏包 <span> 致 style 属性当纯文本上屏
+- **现象**：期号81 首次导帧目检发现页5/6/7/8/9/10 标题带内出现字面量 `style="color:#EAF2FF"` 代码字样，而非中文强调文字；bg_theme / visual_presence / subtitle_band 三个自动门禁全查不出（只查背景/载体/字幕带，不查标题文字语义）。
+- **根因**：为复用白色系强调字定义了 `W = 'style="color:#EAF2FF"'`，部分标题写成 `f'...{W}假绿越多'`，把 style 属性直接插入文本节点；正确写法应是 `<span {W}>假绿越多</span>`。模板标题带是青色渐变，白字必须包在 span 里才生效。
+- **修复**：把 5 处裸 `{W}` 全部改为 `<span {W}>文字</span>`；重生成 HTML 后校验「HTML 里 style="color:#EAF2FF" 出现次数 == `<span style=...>` 出现次数」（10==10）→ 重导帧目检标题带文字正常 → 重合成重烧 verify PASS。
+- **防复发点**：用任何 HTML 片段常量（如强调色 W）时，必须确认插入位置是完整标签而非文本节点；生成后 grep 校验 style 属性总数与 `<span` 包裹数一致。此属自动门禁盲区，导帧后目检标题带是唯一兜底（L128/L144 同族「标题带强调字」第 3 类问题）。
+- **状态**：fixed（本期重导帧目检 PASS）。
+
+### L152 [脚本bug] burn_subtitles.py 传相对路径时 probe_duration 返回空致 ValueError
+- **现象**：期号81 首次烧录 `python3 burn_subtitles.py build/body.mp4 build/subtitles_clean.srt build/voiceover.mp4 out.mp4` 立即失败：`ValueError: could not convert string to float: ''`，probe_duration stdout 为空；重试同样失败。
+- **根因**：脚本内 `FFPROBE=/usr/local/bin/ffprobe` 固定绝对路径，但传入的媒体参数是相对路径 `build/voiceover.mp3`；在该执行上下文下 ffprobe 对相对路径解析为空输出（绝对路径同文件 ffprobe 正常返回 308.088）。属路径形态导致的确定性失败，非限流、非文件损坏。
+- **修复**：改用绝对路径调用（`"$PWD/build/body.mp4"` 等四个参数全绝对路径）→ 烧录成功（312.33s strip / 102 cues / pad 10.1s），verify_burn 3点 PASS。
+- **防复发点**：burn_subtitles.py 一律传绝对路径（四个媒体参数全绝对），无论 CWD 是否正确；遇 `probe_duration` 空输出先排查路径形态再排查文件本身。此为固定规范第 33 条「daemon/脚本路径口径」同类坑。
+- **状态**：fixed（本期绝对路径重烧 PASS）。
+
+### L153 [流程缺口] visual_plan 载体列标「—」必须在画面载体列（第4列）
+- **现象**：期号81 首次 visual_presence_check BLOCK：声明 11 段载体 / PPT 只落实 7 页。
+- **根因**：visual_plan.md 把封面/金句/收束页的「—」标在了「实战类别」列（第3列），而脚本 `read_plan()` 读第4列「画面载体」判定是否声明载体，第4列仍写着 `.slide.cover + hero 标题` / `.stat 大字金句` / `.split 收束页`，全被计入声明载体数。P004 口径要求「画面载体」列标「—」才不计入。
+- **修复**：把封面/概念卡/金句/收束 4 行的「画面载体」列改为「—」，实战类别列写实际类别；声明载体降到 7 段，与检测器识别的 7 页对齐 → PASS。
+- **防复发点**：写 visual_plan.md 时，「—」必须落在第4列「画面载体」，不是第3列「实战类别」；生成后先看 visual_presence_check 的「声明载体 N 段」是否与预期一致再导帧（L146 同族第 2 次：表格格式/列位问题）。
+- **状态**：fixed（本期复跑 PASS）。
