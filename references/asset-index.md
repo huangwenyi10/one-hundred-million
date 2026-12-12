@@ -21,12 +21,13 @@
 
 ---
 
-## 2. 三类资产与取用方式
+## 2. 四类资产与取用方式
 
 | 资产 | 路径 | 维护者 | 取用命令 |
 |------|------|--------|----------|
 | 主题候选池 | `assets/topics/topic_pool.json` | `pick_topic.py` | `python3 scripts/pick_topic.py pick --camp<训练营> -n 5` |
 | 体系进度（covered） | `assets/state/syllabus.json` | `pick_topic.py mark` | 同上，加 `--uncovered-only` 只看未覆盖维度 |
+| 热门生态对象去重（对象级 covered） | `assets/state/hot_objects.json` | 手工 / Step 8 写回 | 键 `对象名\|版本\|首见日期`；与 `check_recorded.py` 标题级去重并行，见固定规范第 47 条 |
 | 训练营合集封面 | `assets/covers/*.png` | 手工（作者提供新图时） | 直接取`assets/covers/<训练营>_合集封面.png` |
 
 路径一律相对**技能根目录**（即 `SKILL.md` 所在目录）。脚本内部用
