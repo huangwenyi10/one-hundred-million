@@ -16,7 +16,7 @@ sync_catalog_netdisk.py — 以百度网盘 /自媒体 归档为事实来源，�
   4. 日期：本地日期 > 标题 _YYYYMMDD 后缀 > 归档日期(dates.json) > 留空(不臆造)
   5. 档位/能力维度：本地有则用之，网盘标题无此信息 → 留 "–"（不臆造）
 
-输出：就地重写 目录/00_总览.md + 9 个大类 md（格式与 update_catalog.py 完全一致，保证幂等兼容）。
+输出：就地重写 目录/00_总览.md + 10 个大类 md（格式与 update_catalog.py 完全一致，保证幂等兼容）。
 
 用法：
   python3 sync_catalog_netdisk.py [--raw /tmp/catwork/netdisk_raw.json] \
@@ -26,12 +26,12 @@ import argparse, json, os, re, sys
 
 CATEGORIES = [
     "架构师训练营", "大数据训练营", "AI 训练营", "产品经理训练营", "前端训练营",
-    "测试训练营", "管理训练营", "软技能训练营", "读书训练营", "AI新闻训练营",
+    "测试训练营", "管理训练营", "软技能训练营", "读书训练营", "AI热点新闻",
 ]
 CATEGORY_FILENAMES = {c: f"{i+1:02d}_{c.replace(' ', '_')}.md" for i, c in enumerate(CATEGORIES)}
 INDEX_FILENAME = "00_总览.md"
 
-# 网盘 camp 名 → 标准大类（双 AI 目录归一化）
+# 网盘 camp 名 → 标准大类（双 AI 目录归一化 + 资讯栏目旧名兼容）
 CAMP_NORM = {
     "架构师训练营": "架构师训练营",
     "大数据训练营": "大数据训练营",
@@ -43,8 +43,11 @@ CAMP_NORM = {
     "管理训练营": "管理训练营",
     "软技能训练营": "软技能训练营",
     "读书训练营": "读书训练营",
-    "AI新闻训练营": "AI新闻训练营",
-    "AI 新闻训练营": "AI新闻训练营",
+    "AI热点新闻": "AI热点新闻",
+    "AI 新闻训练营": "AI热点新闻",  # 历史误名兼容（作者 2026-12-12 更正为资讯栏目）
+    "AI新闻训练营": "AI热点新闻",
+    "AI新闻": "AI热点新闻",
+    "AI 热点新闻": "AI热点新闻",
 }
 
 SUFFIX_RE = re.compile(r"_(\d{8})-(\d{2})$")
