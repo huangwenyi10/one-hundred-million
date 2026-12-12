@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "next_id": 7,
+  "next_id": 9,
   "proposals": [
     {
       "id": "P001",
@@ -105,6 +105,42 @@
       "detail": "同根因第 2 次出现（固定规范第 40 条④）。建议固化为 固定规范第45条（段页1:1语义对齐门禁）；能脚本化的优先脚本化。",
       "evidence": "期号82 t=60目检抓到段2-6字画错位1页（字幕丰田五问却显示代码页）；check_sync PASS同时成立证明其为盲区；L140/L143/L154三度复发",
       "status": "applied",
+      "auto_approved_at": "2026-12-12",
+      "approved_at": null,
+      "approved_note": null,
+      "verification": {
+        "result": null,
+        "evidence": null,
+        "at": null
+      }
+    },
+    {
+      "id": "P007",
+      "type": "distill",
+      "created_at": "2026-12-12",
+      "episode": "82",
+      "summary": "反馈链断裂+提档不可达双缺陷：82期平台数据全空致数据反哺门禁空转，提档条件零返工46期0次触发B环名存实亡；固化为 douyin_metrics_sync.py 自动回填链路（第46条）+ evolution audience 观众信号+brief摘要 + raise_candidates 相对水位判定",
+      "detail": "同根因第 2 次出现（固定规范第 40 条④）。建议固化为 固定规范第46条（抖音数据自动回填闭环）+ 第43条③修订；能脚本化的优先脚本化。",
+      "evidence": "作者质问视频质量无长进/点赞寥寥；metrics.csv 7列全空82期；threshold_raise 0次；单测：match_title/to_display/dry-run/audience空表/raise三分支全通过",
+      "status": "applied",
+      "auto_approved_at": "2026-12-12",
+      "approved_at": null,
+      "approved_note": null,
+      "verification": {
+        "result": null,
+        "evidence": null,
+        "at": null
+      }
+    },
+    {
+      "id": "P008",
+      "type": "threshold_raise",
+      "created_at": "2026-12-12",
+      "episode": "82-evo",
+      "summary": "3 个维度阈值提档（内容、音频、字幕；连续3期 ≥9 且平均返工≤2）",
+      "detail": "建议对上述维度各上调一项硬指标一档；具体目标值须由 AI 结合当期门禁输出给出并经作者确认，确认前脚本与 SKILL.md 一律不动。",
+      "evidence": "最近 3 期评分｜内容：9.0, 9.0, 9.0；音频：9.0, 9.0, 9.0；字幕：10.0, 10.0, 9.0",
+      "status": "auto_approved",
       "auto_approved_at": "2026-12-12",
       "approved_at": null,
       "approved_note": null,
