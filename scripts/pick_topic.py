@@ -9,7 +9,7 @@ pick_topic.py — 从共享主题候选池挑选题（跨客户端一致的去�
   已讲进度记在 assets/state/syllabus.json（同样在技能内），切客户端后仍能去重。
 
 用法:
-  # 列出全部训练营及候选数
+  # 列出全部大类（9 大训练营 + 资讯栏目 AI热点新闻）及候选数
   python3 pick_topic.py list
 
   # 挑某营的候选（默认过滤已出片，按传播力降序）
@@ -128,7 +128,7 @@ def cmd_list(args, pool):
         total += len(items)
         print(f"  {camp:<12} 共{len(items):>3}  可用 {unused:>3}  已出片 {done:>2}  弃用 {dropped:>2}")
     print(f"\n合计 {total} 条")
-    print("\n用pick --camp <训练营名> 挑候选。训练营名可用简称，如「架构师」。")
+    print("\n用pick --camp <大类标准名> 挑候选。大类名可用简称，如「架构师」「AI热点新闻」。")
     return 0
 
 
@@ -141,7 +141,7 @@ def cmd_pick(args, pool):
         norm = camp.replace("训练营", "")
         cands = [c for c in pool["pools"] if c.replace("训练营", "") == norm]
         if len(cands) != 1:
-            die(f"未知训练营「{camp}」。可用: {', '.join(pool['pools'])}")
+            die(f"未知大类「{camp}」。可用: {', '.join(pool['pools'])}")
         camp = cands[0]
 
     items = [dict(x) for x in pool["pools"][camp]]
@@ -266,7 +266,7 @@ def cmd_add(args, pool):
         norm = camp.replace("训练营", "")
         cands = [c for c in pool["pools"] if c.replace("训练营", "") == norm]
         if len(cands) != 1:
-            die(f"未知训练营「{camp}」。可用: {', '.join(pool['pools'])}")
+            die(f"未知大类「{camp}」。可用: {', '.join(pool['pools'])}")
         camp = cands[0]
 
     pre = re.sub(r"[^A-Za-z]", "", camp)[:3].upper() or "TOP"
@@ -342,7 +342,7 @@ def cmd_verify(args, pool):
     else:
         warns.append("进度文件不存在（首次使用时可跑 mark --status done 自动创建）")
 
-    print(f"主题池共 {len(seen)} 条，{len(pool['pools'])} 个训练营")
+    print(f"主题池共 {len(seen)} 条，{len(pool['pools'])} 类产出（9 大训练营 + 1 条资讯栏目）")
     for w in warns:
         print(f"  WARN  {w}")
     for e in errs:
@@ -358,7 +358,7 @@ def main():
     ap = argparse.ArgumentParser(description="共享主题候选池挑选器")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
-    sub.add_parser("list", help="列出训练营与候选数").set_defaults(fn=cmd_list)
+    sub.add_parser("list", help="列出大类与候选数").set_defaults(fn=cmd_list)
 
     p = sub.add_parser("pick", help="挑候选")
     p.add_argument("--camp", help="训练营名（支持简称，如「架构师」）")
