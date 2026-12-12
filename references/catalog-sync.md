@@ -43,10 +43,10 @@
 ├── 07_管理训练营.md
 ├── 08_软技能训练营.md
 ├── 09_读书训练营.md
-└── 10_AI新闻训练营.md
+└── 10_AI热点新闻.md
 ```
 
-**第 10 营目录文件**：`10_AI新闻训练营.md` 由 `update_catalog.py --camp AI新闻训练营` 在本地 `目录/` 生成；**在 tdrive 新建该文件属 Project Drive mutating，须作者确认后按本 SOP 上传**，未经确认只在本地维护并标注「待手动触发同步」。
+**资讯栏目目录文件（非训练营）**：`10_AI热点新闻.md` 由 `update_catalog.py --camp AI热点新闻` 在本地 `目录/` 生成；**在 tdrive 新建该文件属 Project Drive mutating，须作者确认后按本 SOP 上传**，未经确认只在本地维护并标注「待手动触发同步」。
 
 **首次启用**：在项目资产根目录（`dir_id=cmUdIiamIZso`）下 `dir_create` 一个名为 `短视频目录`
 的子目录，拿到 `dir_id` 后写入 `scripts/sync_catalog_tdrive.py` 顶部常量 `TDRIVE_DIR_ID`
