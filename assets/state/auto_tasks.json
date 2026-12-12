@@ -76,6 +76,22 @@
       "applied_at": "2026-12-10",
       "applied_evidence": "L144/L145 同根因第2次复发后已写入固定规范第37条⑤与⑤-b：标题带强调字白色系、flow/diagram 连线禁裸箭头；期号77重导帧目检PASS",
       "rollback_reason": ""
+    },
+    {
+      "id": "P006",
+      "type": "distill",
+      "summary": "段页错位同根因第3次（L140期号75→L143期号76→L154期号82）：check_sync只查时长/文本/cue数量，段数==页数也可能整体错位一页，语义对齐是自动门禁盲区；固化为强制流程——Step1写稿即建build/segment_page_map.md逐段记段号|段首20字|对应页标题，改任一段或任一页前重打对照表逐项核对，导帧后固定t≈60s中段抽帧目检字画对齐，check_sync PASS不等于语义对齐",
+      "detail": "同根因第 2 次出现（固定规范第 40 条④）。建议固化为 固定规范第45条（段页1:1语义对齐门禁）；能脚本化的优先脚本化。",
+      "evidence": "期号82 t=60目检抓到段2-6字画错位1页（字幕丰田五问却显示代码页）；check_sync PASS同时成立证明其为盲区；L140/L143/L154三度复发",
+      "status": "applied",
+      "queued_at": "2026-12-12",
+      "files": [
+        "SKILL.md",
+        "assets/state/learnings.md"
+      ],
+      "applied_at": "2026-12-12",
+      "applied_evidence": "SKILL.md 新增固定规范第45条段页1:1语义对齐门禁（写稿建segment_page_map.md+改动前逐项核对+导帧后t≈60s中段目检）；learnings L140/L143/L154 三条标题与状态标注已蒸馏至第45条；证据=期号82 L154三度复发且check_sync PASS同时成立",
+      "rollback_reason": ""
     }
   ]
 }
