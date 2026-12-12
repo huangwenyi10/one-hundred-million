@@ -3,7 +3,7 @@
 bg_theme_check.py — 背景色门禁（2026-10-16 作者最终裁定：所有训练营视频背景=纯白 #FFFFFF）
 
 规则（硬门禁）：
-  全部 9 营（含读书营）的内容页 + 封面/第一页背景一律纯白 #FFFFFF（白底深字系）；
+  全部 10 营（含读书营、AI新闻营）的内容页 + 封面/第一页背景一律纯白 #FFFFFF（白底深字系）；
   本营主题色仅作前景（顶部 150px 主色渐变标题带 / kicker / em / 图表描边 / 强调数字）。
   标题带同时保证左上角白字「作者：@Map」水印在白底上始终有对比、可见。
 
@@ -32,15 +32,18 @@ import sys
 CAMP_COLORS = {
     "架构师训练营":   {"main": "#00843D", "deep": "#00572E", "hilite": "#4ADE80"},
     "大数据训练营":   {"main": "#0A5CFF", "deep": "#0A2A6B", "hilite": "#4D8DFF"},
-    "AI训练营":       {"main": "#B91C1C", "deep": "#450A0A", "hilite": "#F87171"},
+    "AI 训练营":      {"main": "#B91C1C", "deep": "#450A0A", "hilite": "#F87171"},
     "产品经理训练营": {"main": "#8B2BFF", "deep": "#3C0A7A", "hilite": "#B47CFF"},
     "前端训练营":     {"main": "#FF7A00", "deep": "#B33C00", "hilite": "#FFA94D"},
     "测试训练营":     {"main": "#00A2A6", "deep": "#00555C", "hilite": "#4FE3E8"},
     "管理训练营":     {"main": "#B58600", "deep": "#B37A00", "hilite": "#FFE066"},
     "软技能训练营":   {"main": "#6D4C41", "deep": "#4E342E", "hilite": "#D7CCC8"},
     "读书训练营":     {"main": "#FF3D7F", "deep": "#8A0B45", "hilite": "#FF3D7F"},
+    "AI新闻训练营":   {"main": "#86198F", "deep": "#4A044E", "hilite": "#E879F9"},
 }
 READING_CAMP = "读书训练营"
+# --camp 别名兼容（2026-12-12 修正历史命名不一致：本表原用「AI训练营」，与 CAMP_ORDER 全名「AI 训练营」不符）
+CAMP_ALIASES = {"AI训练营": "AI 训练营"}
 NEAR_WHITE_V = 0.90     # 近白判定：亮度下限
 NEAR_WHITE_S = 0.08     # 近白判定：饱和度上限
 
@@ -185,7 +188,7 @@ def main():
     argv = sys.argv[1:]
     for i, a in enumerate(argv):
         if a == "--camp" and i + 1 < len(argv):
-            camp_override = argv[i + 1]
+            camp_override = CAMP_ALIASES.get(argv[i + 1], argv[i + 1])
         if a == "--frames" and i + 1 < len(argv):
             frames_dir = argv[i + 1]
     if not args:
