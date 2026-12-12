@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "next_id": 88,
+  "next_id": 90,
   "cards": [
     {
       "id": "SC001",
@@ -1302,6 +1302,36 @@
       "status": "valid",
       "used_in": [
         "80"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC088",
+      "claim": "Google 2016：约1.5%测试运行结果不稳、约16%测试有抖动、pass→fail转变约84%牵涉flaky；隔离/重跑降噪但易掩盖真竞态bug",
+      "source": "Google Testing Blog https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html",
+      "level": "L1",
+      "version": "2016-05-01",
+      "conditions": "Google内部大规模测试集",
+      "verified_at": "2026-12-12",
+      "review_due": "2027-06-10",
+      "status": "valid",
+      "used_in": [
+        "期号81"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC089",
+      "claim": "本机蒙特卡洛(SEED20261212,2万次)：允许重跑3次使假红率30.25%→0.71%，但真竞态bug假绿率49.89%→93.79%——重跑只改判定不改代码",
+      "source": "本机实跑 ci_flaky_experiment.py + output",
+      "level": "L1",
+      "version": "2026-12-12",
+      "conditions": "教学示意参数·非线上统计",
+      "verified_at": "2026-12-12",
+      "review_due": "2027-06-10",
+      "status": "valid",
+      "used_in": [
+        "期号81"
       ],
       "review_history": []
     }
