@@ -124,6 +124,14 @@
         "AI 视角与 AI 时代能力",
         "自我认知与定位"
       ]
+    },
+    "AI新闻训练营": {
+      "expertGoal": "能把近 7 天 AI 热点核实成一手事实并动手复现的资讯型内容线",
+      "lastTopic": "",
+      "covered": [],
+      "newsLines": ["模型发布", "产品与工具", "开源生态", "政策与合规", "产业与资本", "安全与事故", "论文与基准"],
+      "events": [],
+      "note": "covered = 事件级去重键（主体+动作+日期）；events = [{eventKey,date,line,sources,handsOn,title}]。资讯线不套能力维度递进，按 7 条新闻线轮转防同质化；详见 references/ai-news.md。"
     }
   },
   "lastTopic": "大模型写的SQL，错在哪"
