@@ -32,6 +32,7 @@ evolution.py — one-hundred-million 技能「双环自我进化」确定性门�
 """
 
 import argparse
+import csv
 import json
 import os
 import re
@@ -53,9 +54,13 @@ DIM_CN = {
 LEVELS = ("L1", "L2", "L3", "L4", "L5")
 DEFAULT_REVIEW_DAYS = 180
 REGRESSION_DELTA = 1.5        # 比近 10 期均值低 ≥1.5 分判退步
-RAISE_MIN_SCORE = 9.0         # 连续 3 期该维 ≥9 且零返工 → 生成提档提议
+RAISE_MIN_SCORE = 9.0         # 连续 3 期该维 ≥9 → 生成提档提议（2026-12-12 修订，见 raise_candidates）
 RAISE_STREAK = 3
 TREND_WINDOW = 10
+# 2026-12-12：原提档条件含「零返工/零打回/零门禁 FAIL」，实测 46 期中 45 期有返工、
+# 33 期有门禁 FAIL，条件结构性不可达 → threshold_raise 0 次、B 环死亡。改为相对水位判定：
+# 连续 N 期高分即触发，返工/打回数降为证据（不否决），让「变好」环真正能转。
+RAISE_MAX_REWORK = 2          # 连续 3 期返工均 ≤2 视为工艺稳定（可达成），超出则不提档
 
 # --- 固定规范第 44 条：全自动进化（2026-12-07 起）---
 AUTO_MODE = "auto"                    # 不再有人工确认模式；保留常量供审计/回退
@@ -306,22 +311,130 @@ def trend(entries, current_episode):
 
 
 def raise_candidates(entries):
-    """连续 RAISE_STREAK 期某维 ≥9 且零返工 / 零打回 / 零门禁失败 → 提档候选。"""
+    """连续 RAISE_STREAK 期某维 ≥9 且工艺稳定 → 提档候选。
+
+    2026-12-12 修订（L155）：原条件要求「零返工/零打回/零门禁 FAIL」，实测 46 期中
+    45 期有返工、33 期有门禁 FAIL，结构性不可达 → threshold_raise 从未触发，B 环名存实亡。
+    新判据用相对水位：连续 3 期该维 ≥9 且这 3 期平均返工 ≤RAISE_MAX_REWORK（工艺稳定即可），
+    返工/打回/门禁 FAIL 数降为证据附在提议里、不再一票否决。提档仍是「提议」，
+    具体阈值上调由 AI 结合当期门禁给出，不自动放宽任何硬门禁。
+    """
     if len(entries) < RAISE_STREAK:
         return []
     recent = entries[-RAISE_STREAK:]
+    avg_rework = sum(int(e.get("rework_count", 0)) for e in recent) / len(recent)
+    if avg_rework > RAISE_MAX_REWORK:
+        return []
     out = []
     for d in DIMENSIONS:
-        ok = all(
-            float(e.get("scores", {}).get(d, 0)) >= RAISE_MIN_SCORE
-            and int(e.get("rework_count", 0)) == 0
-            and int(e.get("author_rejections", 0)) == 0
-            and int(e.get("gate_failures", 0)) == 0
-            for e in recent
-        )
+        ok = all(float(e.get("scores", {}).get(d, 0)) >= RAISE_MIN_SCORE for e in recent)
         if ok:
             out.append(d)
     return out
+
+
+# ---------------------------------------------------------------------------
+# 子命令：audience（第 46 条 · 观众信号，2026-12-12 起）
+# ---------------------------------------------------------------------------
+
+def cmd_audience(args):
+    """从 metrics.csv 读真实平台数据，输出观众信号报告；不臆造、不修改任何台账。
+
+    这是自我进化 B 环唯一来自「观众」而非「自评」的信号源。有数据则给出
+    完播率水位 / 爆款方向 / 高效档位供 Step 0 反哺；无数据则明确输出
+    「无数据保守档」，绝不把空表当成「数据很好」。
+    """
+    path = args.csv
+    if not os.path.exists(path):
+        print("[无数据] metrics.csv 不存在 → 无数据保守档（S/M 优先、L≤15 分钟、钩子密度上调）")
+        return 3
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    if not rows:
+        print("[无数据] metrics.csv 无数据行 → 无数据保守档")
+        return 3
+
+    def num(v):
+        if v is None:
+            return None
+        s = str(v).strip().replace(",", "")
+        if not s:
+            return None
+        m = re.search(r"(\d+(?:\.\d+)?)", s)
+        if not m:
+            return None
+        x = float(m.group(1))
+        if "%" in s and x > 1:
+            x = x / 100.0
+        return x
+
+    data_cols = ["播放", "完播率", "点赞", "评论", "收藏", "涨粉", "爆款"]
+    filled = {c: [r for r in rows if str(r.get(c, "")).strip()] for c in data_cols}
+    total = len(rows)
+    with_data = sum(1 for r in rows if str(r.get("播放", "")).strip())
+
+    print("=" * 62)
+    print("观众信号报告 · metrics.csv · %s" % today(args))
+    print("=" * 62)
+    print("总期数 %d｜有真实平台数据 %d 期（%.0f%%）" %
+          (total, with_data, 100.0 * with_data / total if total else 0))
+    if with_data == 0:
+        print("\n[结论] 无观众数据 → 无数据保守档。所有反哺判定禁用，不得据空表放行选题。")
+        print("       先跑 `python3 scripts/douyin_metrics_sync.py sync` 授权拉取（第 46 条）。")
+        return 3
+
+    print("\n[各字段回填率]")
+    for c in data_cols:
+        print("  %-4s %d/%d" % (c, len(filled[c]), total))
+
+    rates = [num(r.get("完播率")) for r in filled["完播率"]]
+    rates = [x for x in rates if x is not None]
+    if rates:
+        avg = sum(rates) / len(rates)
+        low = [r for r in rows if num(r.get("完播率")) is not None and num(r.get("完播率")) < 0.20]
+        print("\n[完播率] 均值 %.1f%%｜最低 %.1f%%｜<20%% 的期数 %d" %
+              (avg * 100, min(rates) * 100, len(low)))
+        if low:
+            print("  掉速期（下期禁产同类）：")
+            for r in low[:10]:
+                print("    - #%s《%s》完播 %s｜%s" %
+                      (r.get("期号", "?"), r.get("标题", "?")[:24],
+                       r.get("完播率"), r.get("训练营", "?")))
+    else:
+        print("\n[完播率] 无真实完播率数据 → 完播门禁禁用，走保守档（禁止推断）")
+
+    hot = [r for r in rows if str(r.get("爆款", "")).strip().upper().startswith("Y")]
+    print("\n[爆款] %d 期" % len(hot))
+    for r in hot[:10]:
+        print("  - #%s《%s》播放 %s｜%s" %
+              (r.get("期号", "?"), r.get("标题", "?")[:24], r.get("播放", "?"), r.get("训练营", "?")))
+
+    # 按训练营分组的完播率，供选题反哺（真实数据才统计）
+    by_camp = {}
+    for r in rows:
+        camp = r.get("训练营", "?") or "?"
+        rate = num(r.get("完播率"))
+        if rate is not None:
+            by_camp.setdefault(camp, []).append(rate)
+    if by_camp:
+        print("\n[分训练营完播水位]")
+        for camp, vals in sorted(by_camp.items()):
+            print("  %-10s n=%d 均值 %.1f%%" % (camp, len(vals), sum(vals) / len(vals) * 100))
+
+    report = {
+        "generated_at": datetime.now().isoformat(timespec="seconds"),
+        "csv": os.path.abspath(path),
+        "total": total,
+        "with_data": with_data,
+        "fill_rate": {c: len(filled[c]) for c in data_cols},
+        "completion_avg": round(sum(rates) / len(rates), 4) if rates else None,
+        "low_completion_episodes": [r.get("期号") for r in low] if rates else [],
+        "hot_episodes": [r.get("期号") for r in hot],
+    }
+    out = args.out or os.path.join(DEFAULT_ASSETS, "audience_signals.json")
+    atomic_write_json(out, report)
+    print("\n报告已写入：%s" % out)
+    return 0
 
 
 # ---------------------------------------------------------------------------
@@ -417,7 +530,34 @@ def cmd_brief(args):
     for p in pending_verify:
         print("  - %s [%s] %s" % (p["id"], p["type"], p["summary"]))
 
-    print("\n本轮动作：①逐条核对 A 环 ②对 B 环弱项定改进动作 ③涉及 stale 卡片的主题先回源复核")
+    # 第 46 条：观众信号摘要并入开工清单（B 环唯一观众侧输入，杜绝空转）
+    metrics_path = "/Users/ay/WorkBuddy/2026-08-30-21-04-18/metrics.csv"
+    print("\n[观众信号·第46条] ", end="")
+    if os.path.exists(metrics_path):
+        with open(metrics_path, encoding="utf-8-sig", newline="") as f:
+            mrows = list(csv.DictReader(f))
+        mdata = sum(1 for r in mrows if str(r.get("播放", "")).strip())
+        if mdata:
+            rates = []
+            for r in mrows:
+                s = str(r.get("完播率", "")).strip().replace("%", "")
+                if s:
+                    try:
+                        x = float(s)
+                        rates.append(x / 100 if x > 1 else x)
+                    except ValueError:
+                        pass
+            low = sum(1 for x in rates if x < 0.20)
+            print("真实数据 %d/%d 期｜完播均值 %.1f%%｜<20%% 掉速期 %d → 反哺门禁生效" %
+                  (mdata, len(mrows), (sum(rates) / len(rates) * 100) if rates else 0, low))
+        else:
+            print("7 列全空 → 无数据保守档（S/M 优先、L≤15 分钟、钩子密度上调）；"
+                  "先跑 douyin_metrics_sync.py sync 授权拉取")
+    else:
+        print("metrics.csv 缺失 → 无数据保守档")
+
+    print("\n本轮动作：①逐条核对 A 环 ②对 B 环弱项定改进动作 ③涉及 stale 卡片的主题先回源复核"
+          " ④核对观众信号，无数据时走保守档不空转")
     print("          ④Step 1 取材先跑 `source find --keyword <关键词>` 复用已核实事实")
     print("          ⑤【全自动】Step 8 收尾前清空固化队列：AI 自动固化 → `auto applied` / `auto defer`")
     print("=" * 62)
@@ -536,8 +676,8 @@ def cmd_score(args):
     candidates = raise_candidates(store["entries"])
     if candidates:
         dim_cn = "、".join(DIM_CN[d] for d in candidates)
-        summary = "%d 个维度阈值提档（%s；连续%d期 ≥%.0f 且零返工）" % (
-            len(candidates), dim_cn, RAISE_STREAK, RAISE_MIN_SCORE)
+        summary = "%d 个维度阈值提档（%s；连续%d期 ≥%.0f 且平均返工≤%g）" % (
+            len(candidates), dim_cn, RAISE_STREAK, RAISE_MIN_SCORE, RAISE_MAX_REWORK)
         evidence_lines = []
         for d in candidates:
             evidence_lines.append("%s：%s" % (DIM_CN[d], ", ".join(
@@ -1103,6 +1243,12 @@ def build_parser():
     b = make("brief", "Step 0 开工回顾：生成本轮防复发清单 + 提升目标")
     b.add_argument("--episode", help="本轮标识（期号/日期序号）")
     b.set_defaults(func=cmd_brief)
+
+    au = make("audience", "第 46 条：从 metrics.csv 读真实观众信号（不臆造/不改台账）")
+    au.add_argument("--csv", default="/Users/ay/WorkBuddy/2026-08-30-21-04-18/metrics.csv",
+                    help="metrics.csv 路径（默认工作区）")
+    au.add_argument("--out", help="报告输出路径（默认 assets/state/audience_signals.json）")
+    au.set_defaults(func=cmd_audience)
 
     s = make("score", "Step 8 录入五维质量评分（每维须带证据）")
     s.add_argument("--episode", required=True)
