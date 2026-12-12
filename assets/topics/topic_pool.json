@@ -1242,7 +1242,8 @@
         "aiAngle": "AI 修复不稳定用例",
         "handsOn": true,
         "risk": "",
-        "status": "unused"
+        "status": "done",
+        "updatedAt": "2026-12-12T09:06:50"
       },
       {
         "id": "TST-07",
