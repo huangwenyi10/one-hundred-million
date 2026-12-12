@@ -1,18 +1,18 @@
 # -*- coding: utf-8 -*-
 """
-bg_theme_check.py — 背景色门禁（2026-10-16 作者最终裁定：所有训练营视频背景=纯白 #FFFFFF）
+bg_theme_check.py — 背景色门禁（2026-10-16 作者最终裁定：所有大类视频背景=纯白 #FFFFFF）
 
 规则（硬门禁）：
-  全部 10 营（含读书营、AI新闻营）的内容页 + 封面/第一页背景一律纯白 #FFFFFF（白底深字系）；
+  全部 10 类（9 大训练营 + 资讯栏目 AI热点新闻）的内容页 + 封面/第一页背景一律纯白 #FFFFFF（白底深字系）；
   本营主题色仅作前景（顶部 150px 主色渐变标题带 / kicker / em / 图表描边 / 强调数字）。
   标题带同时保证左上角白字「作者：@Map」水印在白底上始终有对比、可见。
 
 用法：
-  python3 scripts/bg_theme_check.py <PPT.html> [--frames <frames_dir>] [--camp <训练营全名>]
+  python3 scripts/bg_theme_check.py <PPT.html> [--frames <frames_dir>] [--camp <大类标准名>]
 
 判定（HTML 层）：
   1. 解析 PPT.html :root 的 --slide-bg / --bg / --accent / --hilite / --text；
-  2. 推断训练营（可用 --camp 显式指定）；
+  2. 推断大类主题色（可用 --camp 显式指定）；
   3. 内容页背景（--slide-bg 渐变任一端点 / 兜底纯色）必须近白（亮度>0.90 且饱和度<0.08），
      否则 FAIL「背景非纯白」；
   4. 必须存在 .slide.cover{background:#FFFFFF…} 白封面规则（缺 → FAIL）。
@@ -39,11 +39,13 @@ CAMP_COLORS = {
     "管理训练营":     {"main": "#B58600", "deep": "#B37A00", "hilite": "#FFE066"},
     "软技能训练营":   {"main": "#6D4C41", "deep": "#4E342E", "hilite": "#D7CCC8"},
     "读书训练营":     {"main": "#FF3D7F", "deep": "#8A0B45", "hilite": "#FF3D7F"},
-    "AI新闻训练营":   {"main": "#86198F", "deep": "#4A044E", "hilite": "#E879F9"},
+    "AI热点新闻":     {"main": "#86198F", "deep": "#4A044E", "hilite": "#E879F9"},
 }
 READING_CAMP = "读书训练营"
 # --camp 别名兼容（2026-12-12 修正历史命名不一致：本表原用「AI训练营」，与 CAMP_ORDER 全名「AI 训练营」不符）
-CAMP_ALIASES = {"AI训练营": "AI 训练营"}
+CAMP_ALIASES = {"AI训练营": "AI 训练营",
+                 "AI新闻训练营": "AI热点新闻",  # 历史误名兼容（资讯栏目不是训练营）
+                 "AI新闻营": "AI热点新闻"}
 NEAR_WHITE_V = 0.90     # 近白判定：亮度下限
 NEAR_WHITE_S = 0.08     # 近白判定：饱和度上限
 
