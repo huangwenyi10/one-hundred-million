@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "next_id": 6,
+  "next_id": 7,
   "proposals": [
     {
       "id": "P001",
@@ -94,6 +94,24 @@
         "result": "improved",
         "evidence": "期号78 标题带强调字白色系(page1/3/6等)可读、flow连线全文字标签(推导/连乘/形成)、bg_theme+visual_presence+目检全PASS，P005固化条款本轮生效无复发",
         "at": "2026-12-10T12:19:58"
+      }
+    },
+    {
+      "id": "P006",
+      "type": "distill",
+      "created_at": "2026-12-12",
+      "episode": "82",
+      "summary": "段页错位同根因第3次（L140期号75→L143期号76→L154期号82）：check_sync只查时长/文本/cue数量，段数==页数也可能整体错位一页，语义对齐是自动门禁盲区；固化为强制流程——Step1写稿即建build/segment_page_map.md逐段记段号|段首20字|对应页标题，改任一段或任一页前重打对照表逐项核对，导帧后固定t≈60s中段抽帧目检字画对齐，check_sync PASS不等于语义对齐",
+      "detail": "同根因第 2 次出现（固定规范第 40 条④）。建议固化为 固定规范第45条（段页1:1语义对齐门禁）；能脚本化的优先脚本化。",
+      "evidence": "期号82 t=60目检抓到段2-6字画错位1页（字幕丰田五问却显示代码页）；check_sync PASS同时成立证明其为盲区；L140/L143/L154三度复发",
+      "status": "applied",
+      "auto_approved_at": "2026-12-12",
+      "approved_at": null,
+      "approved_note": null,
+      "verification": {
+        "result": null,
+        "evidence": null,
+        "at": null
       }
     }
   ]
