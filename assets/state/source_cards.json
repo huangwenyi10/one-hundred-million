@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "next_id": 90,
+  "next_id": 92,
   "cards": [
     {
       "id": "SC001",
@@ -1332,6 +1332,36 @@
       "status": "valid",
       "used_in": [
         "期号81"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC090",
+      "claim": "五个为什么(5 Whys)：连续追问越过表面症状直到机制层根因，追问次数不是重点；大野耐一机器停机示例链为保险丝→轴承润滑→润滑泵→泵轴磨损→无滤网金属屑；本机实跑(教学示意)延期14天案例首层机制出现在第4问，表层根因「需求变了」0/3可操作、机制层根因3/3可操作",
+      "source": "Lean Enterprise Institute《5 Whys》lexicon https://www.lean.org/lexicon-terms/5-whys + 《Clarifying the 5 Whys》https://www.lean.org/?p=12637 + 本机实跑 delay_rca_experiment.py",
+      "level": "L1",
+      "version": "LEI 官方(Ohno 1988 p.17 / John Shook 讲解)；核实2026-12-12",
+      "conditions": "本机实跑为固定输入教学示意参数，非真实项目统计",
+      "verified_at": "2026-12-12",
+      "review_due": "2027-06-10",
+      "status": "valid",
+      "used_in": [
+        "期号82"
+      ],
+      "review_history": []
+    },
+    {
+      "id": "SC091",
+      "claim": "Google SRE 复盘：书面记录影响/应对/根因/防复发动作，无责复盘聚焦系统不指责个人，评审要问根因是否足够深；行动项五分类 Investigate/Mitigate/Repair/Detect/Prevent，每条须有负责人+截止+验证，不关闭即默认同类故障可重演",
+      "source": "Google SRE Book Ch.15 Postmortem Culture https://sre.google/sre-book/postmortem-culture/ + Google Postmortem Action Items(Lunney/Lueder/Beyer 2017) https://sre.google/static/pdf/login_spring17_09_lunney.pdf",
+      "level": "L1",
+      "version": "SRE Book 2016 / Action Items 2017；核实2026-12-12",
+      "conditions": "Google 工程实践；行动项五分类为原文分类",
+      "verified_at": "2026-12-12",
+      "review_due": "2027-06-10",
+      "status": "valid",
+      "used_in": [
+        "期号82"
       ],
       "review_history": []
     }
