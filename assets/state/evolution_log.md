@@ -188,3 +188,9 @@
 - `2026-12-12 18:31` 生成提议 P006 [distill] 段页错位同根因第3次（L140期号75→L143期号76→L154期号82）：check_sync只查时长/文本/cue数量，段数==页数也可能整体错位一页，语义对齐是自动门禁盲区；固化为强制流程——Step1写稿即建build/segment_page_map.md逐段记段号|段首20字|对应页标题，改任一段或任一页前重打对照表逐项核对，导帧后固定t≈60s中段抽帧目检字画对齐，check_sync PASS不等于语义对齐（自动批准已入固化队列，无需作者确认）
 - `2026-12-12 18:31` 自动固化 P006 完成：SKILL.md,assets/state/learnings.md｜证据 SKILL.md 新增固定规范第45条段页1:1语义对齐门禁（写稿建segment_page_map.md+改动前逐项核对+导帧后t≈60s中段目检）；learnings L140/L143/L154 三条标题与状态标注已蒸馏至第45条；证（无需作者确认，待 auto_evolve.py 推送）
 - `2026-12-12 18:31` [auto_evolve] 静态回归通过：5 个改动文件；提交并推送：auto(evolve): 82 全自动进化固化（5 files）（全自动，无需作者确认）
+- `2026-12-12 18:58` 生成提议 P007 [distill] 反馈链断裂+提档不可达双缺陷：82期平台数据全空致数据反哺门禁空转，提档条件零返工46期0次触发B环名存实亡；固化为 douyin_metrics_sync.py 自动回填链路（第46条）+ evolution audience 观众信号+brief摘要 + raise_candidates 相对水位判定（自动批准已入固化队列，无需作者确认）
+- `2026-12-12 18:58` 自动固化 P007 完成：SKILL.md,scripts/douyin_metrics_sync.py,scripts/evolution.py,assets/state/learnings.md｜证据 SKILL.md 新增第46条抖音数据自动回填闭环+Step0第2条前置sync+Step8第2条自动回填+第43条③修订(提档相对水位+观众信号独立)；新增 scripts/douyin_metrics_sync.py(status/lo（无需作者确认，待 auto_evolve.py 推送）
+- `2026-12-12 18:58` 生成提议 P008 [threshold_raise] 3 个维度阈值提档（内容、音频、字幕；连续3期 ≥9 且平均返工≤2）（自动批准已入固化队列，无需作者确认）
+- `2026-12-12 18:58` 评分 82-evo《技能体系改造：抖音数据自动回填闭环+B环提档修复》 总分 45.0｜退步:无｜登记:L155,L156
+- `2026-12-12 18:59` 自动固化 P008 显式延后：提档提议需结合各维当期门禁输出(content_depth密度/visual各门禁通过率/audio check_sync偏差)逐项定目标值；本轮为体系改造轮(episode 82-evo)无对应画面/音频/字幕实测门禁数据，禁止凭空定阈值。下轮生产轮结合真实门禁证据固化，延后不豁免（brief会自动重新入队）。（不静默，下轮 brief 重新入队）
+- `2026-12-12 18:59` [auto_evolve] 静态回归通过：8 个改动文件；提交并推送：auto(evolve): 82-evo 全自动进化固化（8 files）（全自动，无需作者确认）
