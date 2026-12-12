@@ -252,6 +252,11 @@ def cmd_finalize(args):
                                (args.episode or "no-episode", len(rels)))
     # 3) 所有技能内留痕必须在 commit 之前写完 —— 否则会出现「只改没推」的残留
     log("静态回归通过：%d 个改动文件；提交并推送：%s（全自动，无需作者确认）" % (len(rels), message))
+    # 3.1) log() 会追加 evolution_log.md：若它在开头采集 rels 时还是干净的，此处新产生的
+    #      留痕必须补进本次 commit + 推送，否则成功路径会留一个未提交/未推送的脏文件。
+    rel_log = os.path.relpath(LOG_PATH, SKILL_ROOT)
+    if rel_log not in rels and any(r == rel_log for _s, r in changed_files()):
+        rels.append(rel_log)
 
     # 4) 本地提交先行（第 41 条②）
     add = git(["add", "-A", "--"] + [r for r in rels if not r.startswith("..")])
