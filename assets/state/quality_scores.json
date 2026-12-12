@@ -1396,6 +1396,38 @@
       "no_issues": false,
       "regression_dims": [],
       "notes": ""
+    },
+    {
+      "episode": "81",
+      "date": "2026-12-12",
+      "title": "CI 流水线，为什么总在重跑",
+      "camp": "测试训练营",
+      "tier": "M",
+      "scores": {
+        "content": 9.0,
+        "visual": 8.0,
+        "audio": 9.0,
+        "subtitle": 10.0,
+        "delivery": 8.0
+      },
+      "evidence": {
+        "content": "content_depth PASS 量化7.57每千字闭环5比5·双L1 Google2016/2017/2021+MS Learn·本机实跑2万次真实数字",
+        "visual": "11页全营白底青accent·视觉载体7比11(64%)·柱图对照真实数据·流程五步文字标签·目检9点全过",
+        "audio": "YunxiNeural固定音色·check_sync PASS偏差0.07s·308.09s分段真实时长",
+        "subtitle": "102cues逐字一致·verify_burn三点全OK·字幕带11帧全净·restore零残留",
+        "delivery": "发布包11项齐·合规0 BLOCK 0 WARN·3处返工L151-153已登记修复·成片待作者审核"
+      },
+      "rework_count": 3,
+      "author_rejections": 0,
+      "gate_failures": 1,
+      "learning_ids": [
+        "L151",
+        "L152",
+        "L153"
+      ],
+      "no_issues": false,
+      "regression_dims": [],
+      "notes": ""
     }
   ]
 }
