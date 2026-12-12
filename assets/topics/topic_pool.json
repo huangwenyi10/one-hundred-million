@@ -1408,7 +1408,8 @@
         "aiAngle": "",
         "handsOn": false,
         "risk": "",
-        "status": "unused"
+        "status": "done",
+        "updatedAt": "2026-12-12T12:21:17"
       },
       {
         "id": "MGT-04",
